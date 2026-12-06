@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Amazon Missing VAT Invoice Request Generator (DE/UK/FR/ES/IT/NL)</title>
+  <meta name="description" content="Free instant tool to generate compliant VAT invoice request messages in 6 EU/UK languages (§ 14 UStG, TVA, IVA, BTW, HMRC) and open the direct Amazon seller contact link." />
+  <link rel="canonical" href="https://amazon-vat.metamirror.club/missing-vat-tool.html" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Amazon Missing VAT Invoice Request Generator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-link"><span class="brand-icon">€</span><span><span class="brand-title">Amazon EU/UK VAT Invoice Auditor</span><span class="brand-sub">Free Missing-VAT Request Tool</span></span></a>
+      <nav class="nav-links"><a href="./index.html">Overview</a><a href="./missing-vat-tool.html" class="active">Free VAT Request Tool</a><a href="./privacy.html">Privacy</a><a href="./refund.html">Refund</a><a href="mailto:support@metamirror.club" class="support-pill">support@metamirror.club</a></nav>
+    </div>
+  </header>
+
+  <section class="legal-hero">
+    <div class="container">
+      <h1>Free Amazon Missing VAT Invoice Request Generator</h1>
+      <p>Generate compliant VAT / § 14 UStG / TVA / IVA / BTW seller follow-up messages &amp; direct seller links across 10 EU/UK stores</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="legal-body">
+      <div class="callout-box blue">
+        <strong>Bestellübersicht / Order Summary ≠ Deductible VAT Invoice:</strong> Third-party sellers frequently omit uploading the official VAT PDF. Fill your Order ID below to generate a polite, legally compliant message and open the direct Amazon seller contact page (100% browser-local).
+      </div>
+
+      <div class="card" style="margin: 16px 0;">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;">
+          <label>Amazon Marketplace &amp; Language<br />
+            <select id="mpSelect" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;">
+              <option value="www.amazon.de|de">Germany (amazon.de · Deutsch / § 14 UStG)</option>
+              <option value="www.amazon.co.uk|en">United Kingdom (amazon.co.uk · English)</option>
+              <option value="www.amazon.fr|fr">France (amazon.fr · Français / TVA)</option>
+              <option value="www.amazon.es|es">Spain (amazon.es · Español / IVA)</option>
+              <option value="www.amazon.it|it">Italy (amazon.it · Italiano / IVA)</option>
+              <option value="www.amazon.nl|nl">Netherlands (amazon.nl · Nederlands / BTW)</option>
+              <option value="www.amazon.com.be|fr">Belgium (amazon.com.be · Français / TVA)</option>
+              <option value="www.amazon.ie|en">Ireland (amazon.ie · English / VAT)</option>
+              <option value="www.amazon.se|en">Sweden (amazon.se · English / VAT)</option>
+              <option value="www.amazon.pl|en">Poland (amazon.pl · English / VAT)</option>
+            </select>
+          </label>
+          <label>Amazon Order ID<br /><input id="orderIdInput" type="text" value="305-7741029-8831044" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;" /></label>
+          <label>Your Company Name (Optional)<br /><input id="companyInput" type="text" placeholder="e.g., Acme GmbH" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;" /></label>
+          <label>Your VAT ID (Optional)<br /><input id="vatIdInput" type="text" placeholder="e.g., DE123456789" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;" /></label>
+        </div>
+
+        <label style="display:block;margin-top:12px;font-weight:700;">Ready-to-Send Seller Request Message</label>
+        <textarea id="msgOut" rows="4" readonly style="width:100%;margin-top:6px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;background:#f8fafc;"></textarea>
+
+        <div class="cta-row" style="margin-top:12px;">
+          <button id="copyBtn" type="button" class="btn btn-primary">Copy Seller Message</button>
+          <a id="sellerLink" href="#" target="_blank" rel="noopener" class="btn btn-emerald">Open Amazon Seller Contact Page ↗</a>
+        </div>
+        <div id="copyStatus" style="margin-top:8px;font-size:13px;color:#047857;font-weight:700;"></div>
+      </div>
+      <h2>Frequently Asked Questions (EU &amp; UK VAT Reclaim)</h2>
+      <ul>
+        <li><strong>Bestellübersicht vs. USt-Rechnung (Germany):</strong> Eine Bestellübersicht berechtigt nicht zum Vorsteuerabzug nach § 15 UStG. Sie benötigen eine ordnungsgemäße Rechnung nach § 14 UStG mit ausgewiesener Umsatzsteuer und Steuernummer/USt-IdNr. des Verkäufers.</li>
+        <li><strong>Amazon VAT invoice missing from 3rd-party seller (UK/EU):</strong> Sellers enrolled in Amazon VAT Calculation Service (VCS) generate invoices automatically, whereas non-VCS marketplace sellers must upload PDF invoices manually or send them upon buyer message.</li>
+        <li><strong>Automate this across hundreds of orders:</strong> Install <a href="./index.html">Amazon EU/UK VAT Invoice Auditor</a> to automatically scan your entire order history, flag all missing 3P invoices in one sheet, and download all available VAT PDFs into a ZIP.</li>
+      </ul>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var TPL = {
+        de: function (id, co, vat) { return "Guten Tag,\n\nfür unsere Buchhaltung benötigen wir für die Amazon-Bestellung " + id + " noch eine ordnungsgemäße Rechnung mit ausgewiesener Umsatzsteuer gemäß § 14 UStG als PDF." + (co || vat ? " Rechnungsdaten: " + [co, vat ? "USt-IdNr.: " + vat : ""].filter(Boolean).join(", ") + "." : "") + "\nBitte laden Sie die Rechnung im Bestellkonto hoch oder senden Sie sie uns per Nachricht. Vielen Dank!"; },
+        en: function (id, co, vat) { return "Hello,\n\nCould you please upload or send the official VAT invoice (PDF) for Amazon Order #" + id + " for our business VAT accounting?" + (co || vat ? " Billing details: " + [co, vat ? "VAT ID: " + vat : ""].filter(Boolean).join(", ") + "." : "") + "\nThank you very much!"; },
+        fr: function (id, co, vat) { return "Bonjour,\n\nPourriez-vous téléverser la facture officielle avec TVA (PDF) pour la commande Amazon " + id + " pour notre comptabilité ?" + (co || vat ? " Coordonnées : " + [co, vat ? "N° TVA : " + vat : ""].filter(Boolean).join(", ") + "." : "") + "\nMerci d'avance !"; },
+        es: function (id, co, vat) { return "Hola,\n\n¿Podría subir o enviarnos la factura oficial con IVA desglosado (PDF) del pedido de Amazon " + id + " para nuestra contabilidad?" + (co || vat ? " Datos fiscales: " + [co, vat ? "NIF/IVA: " + vat : ""].filter(Boolean).join(", ") + "." : "") + "\nMuchas gracias."; },
+        it: function (id, co, vat) { return "Salve,\n\nPotrebbe caricare o inviarci la fattura fiscale con IVA (PDF) per l'ordine Amazon " + id + " per la nostra contabilità?" + (co || vat ? " Dati di fatturazione: " + [co, vat ? "P.IVA: " + vat : ""].filter(Boolean).join(", ") + "." : "") + "\nGrazie mille."; },
+        nl: function (id, co, vat) { return "Hallo,\n\nKunt u alstublieft de officiële btw-factuur (PDF) voor Amazon-bestelling " + id + " uploaden of toesturen voor onze boekhouding?" + (co || vat ? " Factuurgegevens: " + [co, vat ? "Btw-nummer: " + vat : ""].filter(Boolean).join(", ") + "." : "") + "\nAlvast bedankt!"; }
+      };
+      function refresh() {
+        var parts = document.getElementById("mpSelect").value.split("|");
+        var host = parts[0], loc = parts[1];
+        var id = (document.getElementById("orderIdInput").value || "").trim() || "305-7741029-8831044";
+        var co = (document.getElementById("companyInput").value || "").trim();
+        var vat = (document.getElementById("vatIdInput").value || "").trim();
+        document.getElementById("msgOut").value = (TPL[loc] || TPL.en)(id, co, vat);
+        document.getElementById("sellerLink").href = "https://" + host + "/gp/help/contact/contact.html?orderID=" + encodeURIComponent(id);
+      }
+      ["mpSelect", "orderIdInput", "companyInput", "vatIdInput"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", refresh);
+        document.getElementById(id).addEventListener("change", refresh);
+      });
+      document.getElementById("copyBtn").addEventListener("click", async function () {
+        await navigator.clipboard.writeText(document.getElementById("msgOut").value);
+        document.getElementById("copyStatus").textContent = "Copied! Now click Open Amazon Seller Contact Page.";
+      });
+      refresh();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon EU/UK VAT Invoice Auditor &amp; Bulk Exporter</title>
+  <meta name="description" content="Detect missing 3P seller VAT invoices across 10 Amazon EU/UK stores, bulk download VAT PDFs into ZIP, and export 4-sheet accounting Excel (.xls) locally." />
+  <link rel="canonical" href="https://amazon-vat.metamirror.club/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Amazon EU/UK VAT Invoice Auditor &amp; PDF ZIP Exporter" />
+  <meta property="og:description" content="Catch missing 3rd-party VAT invoices across 10 Amazon EU/UK stores, package PDFs into ZIP, and export 4-sheet Excel locally." />
+  <meta property="og:url" content="https://amazon-vat.metamirror.club/" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Amazon EU/UK VAT Invoice Auditor & PDF ZIP","operatingSystem":"Chrome, Windows, macOS","applicationCategory":"BusinessApplication","url":"https://amazon-vat.metamirror.club/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is an Amazon Order Summary not valid for EU/UK VAT reclaim?","acceptedAnswer":{"@type":"Answer","text":"Amazon Order Summaries do not include the seller VAT registration number or compliant VAT breakdown required under EU VAT Directive / § 14 UStG / HMRC rules. You need the official VAT Invoice PDF uploaded by Amazon or the 3rd-party seller."}},{"@type":"Question","name":"Are my Amazon orders or invoice PDFs uploaded to external servers?","acceptedAnswer":{"@type":"Answer","text":"No. All scanning, ZIP creation, and Excel exports run 100% locally inside your browser."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-link">
+        <span class="brand-icon" aria-hidden="true">€</span>
+        <span>
+          <span class="brand-title">Amazon EU/UK VAT Invoice Auditor</span>
+          <span class="brand-sub">Missing-VAT Detector · Bulk PDF ZIP · 4-Sheet Excel</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html" class="active">Overview</a>
+        <a href="./missing-vat-tool.html">Free VAT Request Tool</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./refund.html">Refund</a>
+        <a href="mailto:support@metamirror.club" class="support-pill">support@metamirror.club</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">Chrome Extension (Manifest V3) · 100% Client-Side Local Processing</div>
+        <h1>Audit Missing Amazon EU/UK VAT Invoices &amp;<br />Export Tax-Ready PDF ZIP + 4-Sheet Excel</h1>
+        <p class="lead">Built for European &amp; UK businesses, bookkeepers, and FBA sellers across 10 Amazon marketplaces (.de, .co.uk, .fr, .it, .es, .nl, .se, .pl, .com.be, .ie). Automatically distinguishes deductible VAT Invoice PDFs from non-deductible Order Summaries, flags missing 3rd-party seller invoices, and packages everything locally in Chrome.</p>
+        <div class="cta-row">
+          <a href="#pricing" class="btn btn-emerald">Start Free &amp; View $19.99 Lifetime Pro</a>
+          <a href="./missing-vat-tool.html" class="btn btn-outline-light">Free 6-Language Missing-VAT Request Tool →</a>
+        </div>
+        <div class="hero-kpis">
+          <div class="hero-kpi-card"><strong>10 EU &amp; UK Marketplaces</strong><span>Supports .de, .co.uk, .fr, .it, .es, .nl, .se, .pl, .com.be, and .ie in 6 native languages.</span></div>
+          <div class="hero-kpi-card"><strong>Missing VAT Detection</strong><span>Flags non-deductible Order Summaries &amp; missing 3P seller VAT PDFs with 1-click seller message templates.</span></div>
+          <div class="hero-kpi-card"><strong>Bulk PDF ZIP + 4-Sheet Excel</strong><span>Generates Order Summary, Line Items, Missing VAT Action List, and PDF File Index locally.</span></div>
+          <div class="hero-kpi-card"><strong>Zero Server Order Uploads</strong><span>All order parsing &amp; ZIP generation run inside your browser. Addresses &amp; card numbers are never read.</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Key Capabilities</span>
+          <h2>Stop Manually Hunting Missing Seller VAT Invoices Every Quarter</h2>
+          <p>Built strictly as a client-side local spreadsheet &amp; PDF organization utility for your existing Amazon orders.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card"><span class="card-tag">01 · Missing-VAT Classifier</span><h3>Separates Official VAT PDFs from Order Summaries</h3><p>Automatically inspects each order's invoice popover across EN/DE/FR/ES/IT/NL/SE/PL/BE/IE to distinguish valid <strong>VAT Invoice / Credit Note</strong> PDFs from non-deductible Order Summaries.</p></article>
+          <article class="card"><span class="card-tag emerald">02 · 1-Click Seller VAT Request</span><h3>Localized Follow-Up in 6 Languages</h3><p>Generates a dedicated <strong>Missing VAT Action List</strong> worksheet with direct Amazon seller contact links and polite VAT request templates in English, German, French, Spanish, Italian, and Dutch.</p></article>
+          <article class="card"><span class="card-tag">03 · Pure Client-Side PDF ZIP</span><h3>Cleanly Named PDF Archive</h3><p>Packages available VAT invoices into <code>YYYY-MM-DD_DE_OrderID_VAT.pdf</code> inside a single local ZIP archive without sending documents through external servers.</p></article>
+          <article class="card"><span class="card-tag amber">04 · Multi-Currency Accounting</span><h3>4-Sheet Excel (.xls) &amp; UTF-8 BOM CSV</h3><p>Handles European decimal formatting (<code>1.234,56 €</code>) and UK/SE/PL formats (<code>£</code>, <code>SEK</code>, <code>PLN</code>) cleanly with Business vs. Personal tagging.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="pricing" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Simple One-Time Pricing</span>
+          <h2>No Monthly Subscription Tax — Pay Once, Own Pro for Life</h2>
+          <p>Start free with 5 orders/month and upgrade only when you need unlimited quarterly/annual VAT exports.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <span class="card-tag emerald">Free Tier</span>
+              <h3>Free VAT Audit</h3>
+              <div class="price-amount">$0 <small>/ Forever Free</small></div>
+              <ul class="feature-list">
+                <li><span class="check-dot">✓</span><span>Up to <strong>5 unique orders / month</strong> exported</span></li>
+                <li><span class="check-dot">✓</span><span>Full missing-VAT invoice scan preview on all 10 EU/UK stores</span></li>
+                <li><span class="check-dot">✓</span><span>4-sheet Excel (.xls), UTF-8 CSV &amp; ZIP export</span></li>
+              </ul>
+            </div>
+            <a href="https://chromewebstore.google.com/" class="btn btn-primary" rel="noopener">Install on Chrome Web Store</a>
+          </div>
+          <div class="price-card featured">
+            <span class="popular-ribbon">One-Time Lifetime · No Subscription</span>
+            <div>
+              <span class="card-tag">Lifetime Pro</span>
+              <h3>Lifetime Pro License</h3>
+              <div class="price-amount">$19.99 <small>USD · One-Time Payment (VAT handled by Creem)</small></div>
+              <ul class="feature-list">
+                <li><span class="check-dot">✓</span><span><strong>Unlimited monthly orders &amp; bulk VAT PDF exports</strong></span></li>
+                <li><span class="check-dot">✓</span><span>All 10 EU &amp; UK Amazon marketplaces included</span></li>
+                <li><span class="check-dot">✓</span><span>Up to <strong>3 devices</strong> per license key</span></li>
+                <li><span class="check-dot">✓</span><span><strong>14-day unconditional refund</strong> (<a href="./refund.html">Refund Policy</a>) via Creem MoR</span></li>
+              </ul>
+            </div>
+            <a href="https://www.creem.io/payment/prod_2Bji9suyA6S620cp8afNzJ" class="btn btn-emerald" rel="noopener">Buy Lifetime Pro ($19.99 One-Time)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-bar" style="padding-top: 0;">
+        <p><a href="./privacy.html" style="color: #93c5fd;">Privacy Policy</a> · <a href="./terms.html" style="color: #93c5fd;">Terms of Service</a> · <a href="./refund.html" style="color: #93c5fd;">14-Day Refund Policy</a> · Support: <a href="mailto:support@metamirror.club" style="color: #6ee7b7;">support@metamirror.club</a> (1–2 business day response)</p>
+        <p style="margin-top: 8px;">Independent accounting utility not affiliated with Amazon.com, Inc. or Amazon EU S.a.r.L. © 2026 MetaMirror Tools.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
