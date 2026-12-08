@@ -3,7 +3,10 @@
 **100% client-side Chrome extension** for European & UK businesses, FBA sellers, and bookkeepers to catch missing 3rd-party seller VAT invoices across **10 Amazon marketplaces** (`.de`, `.co.uk`, `.fr`, `.it`, `.es`, `.nl`, `.se`, `.pl`, `.com.be`, `.ie`), download available VAT PDFs into a standardized `.zip`, and export a **4-sheet Excel (`.xls`) & UTF-8 BOM CSV** ledger without uploading order data to any server.
 
 - 🌐 **Official Website**: https://amazon-vat.metamirror.club/
+- 🧩 **Chrome Web Store**: https://chromewebstore.google.com/detail/ligpmhcimochonjakjcbgohdoojckjgg
 - 🛠️ **Free Web Tool (6-Language Missing VAT Invoice Request Generator)**: https://amazon-vat.metamirror.club/missing-vat-tool.html
+- 🇩🇪 **DE § 14 UStG Ratgeber**: https://amazon-vat.metamirror.club/amazon-ust-rechnung-datev.html
+- 🇫🇷 **FR Guide Facture TVA Manquante**: https://amazon-vat.metamirror.club/amazon-facture-tva-manquante.html
 - 🔒 **Privacy Policy**: https://amazon-vat.metamirror.club/privacy.html
 - 💳 **14-Day Refund Policy**: https://amazon-vat.metamirror.club/refund.html
 - 📩 **Support**: `support@metamirror.club`
