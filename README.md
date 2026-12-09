@@ -4,6 +4,7 @@
 
 - 🌐 **Official Website**: https://amazon-vat.metamirror.club/
 - 🧩 **Chrome Web Store**: https://chromewebstore.google.com/detail/ligpmhcimochonjakjcbgohdoojckjgg
+- 🧮 **Free Missing VAT Exposure & Reclaim Calculator (DE/UK/FR/IT/ES/NL)**: https://amazon-vat.metamirror.club/vat-reclaim-calculator.html
 - 🛠️ **Free Web Tool (6-Language Missing VAT Invoice Request Generator)**: https://amazon-vat.metamirror.club/missing-vat-tool.html
 - 🇩🇪 **DE § 14 UStG Ratgeber**: https://amazon-vat.metamirror.club/amazon-ust-rechnung-datev.html
 - 🇫🇷 **FR Guide Facture TVA Manquante**: https://amazon-vat.metamirror.club/amazon-facture-tva-manquante.html
