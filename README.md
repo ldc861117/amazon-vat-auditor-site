@@ -7,6 +7,7 @@
 - 🛠️ **Free Web Tool (6-Language Missing VAT Invoice Request Generator)**: https://amazon-vat.metamirror.club/missing-vat-tool.html
 - 🇩🇪 **DE § 14 UStG Ratgeber**: https://amazon-vat.metamirror.club/amazon-ust-rechnung-datev.html
 - 🇫🇷 **FR Guide Facture TVA Manquante**: https://amazon-vat.metamirror.club/amazon-facture-tva-manquante.html
+- 🇬🇧 **UK HMRC & Xero/QuickBooks VAT Guide**: https://amazon-vat.metamirror.club/amazon-uk-hmrc-vat-invoice-xero.html
 - 🔒 **Privacy Policy**: https://amazon-vat.metamirror.club/privacy.html
 - 💳 **14-Day Refund Policy**: https://amazon-vat.metamirror.club/refund.html
 - 📩 **Support**: `support@metamirror.club`
