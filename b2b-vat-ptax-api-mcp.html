@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B2B EU VIES VAT, Brazil BCB PTAX &amp; Mexico DOF FX API / MCP Server (+ Free n8n Workflow)</title>
+  <meta name="description" content="Zero-key official government compliance APIs and MCP servers: EU/XI/EL VIES VAT validation, Brazil Central Bank PTAX FX, US Federal Register tariffs, and Mexico DOF FX + free n8n workflow template." />
+  <link rel="canonical" href="https://amazon-vat.metamirror.club/b2b-vat-ptax-api-mcp.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="B2B EU VIES VAT, Brazil BCB PTAX &amp; Mexico DOF FX API / MCP Server" />
+  <meta property="og:description" content="Connect Claude, Cursor, or n8n directly to official EU VIES VAT, Brazil BCB PTAX, US Federal Register, and Mexico DOF compliance feeds via Pay-Per-Event API &amp; MCP." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Global B2B FX (BCB PTAX), EU VIES VAT & Regulatory MCP","applicationCategory":"DeveloperApplication","operatingSystem":"Cloud, MCP, n8n","url":"https://amazon-vat.metamirror.club/b2b-vat-ptax-api-mcp.html","offers":{"@type":"Offer","price":"0.003","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need external government API keys to run the EU VIES VAT or Brazil PTAX MCP?","acceptedAnswer":{"@type":"Answer","text":"No. Both actors query zero-key official endpoints directly (European Commission VIES REST API, Banco Central do Brasil PTAX OData, US Federal Register API v1, and Mexico DOF feeds) with automatic retry and normalized JSON schemas."}},{"@type":"Question","name":"Can I download a free n8n workflow template for VAT and FX automation?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click Download Free n8n Workflow JSON on this page to import a ready-to-run workflow combining direct official HTTP nodes with the hosted Pay-Per-Event Apify compliance actor."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-link">
+        <span class="brand-icon" aria-hidden="true">€</span>
+        <span>
+          <span class="brand-title">Amazon EU/UK VAT Invoice Auditor</span>
+          <span class="brand-sub">B2B Compliance API · MCP · Free n8n Template</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./vat-reclaim-calculator.html">VAT Reclaim Calculator</a>
+        <a href="./missing-vat-tool.html">Free VAT Request Tool</a>
+        <a href="./b2b-vat-ptax-api-mcp.html" class="active">B2B VAT &amp; FX API/MCP</a>
+        <a href="./amazon-ust-rechnung-datev.html">DE § 14 UStG</a>
+        <a href="./amazon-facture-tva-manquante.html">FR TVA</a>
+        <a href="./amazon-uk-hmrc-vat-invoice-xero.html">UK HMRC</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="mailto:support@metamirror.club" class="support-pill">support@metamirror.club</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="legal-hero">
+    <div class="container">
+      <h1>B2B EU VIES VAT, Brazil PTAX &amp; Mexico DOF FX API / MCP</h1>
+      <p>Zero-key official government compliance feeds for ERP finance teams, AI Agents (Claude / Cursor), and n8n workflows — Pay-Per-Event from $0.003/record</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="legal-body">
+      <div class="callout-box blue">
+        <strong>Built for Finance &amp; Ops Automation:</strong> Pair your local <a href="https://chromewebstore.google.com/detail/ligpmhcimochonjakjcbgohdoojckjgg" rel="noopener">Amazon EU/UK VAT Invoice Auditor</a> with automated server-side VAT ID checks, Brazil Central Bank PTAX FX rates, Mexico DOF official FX/UDIS/TIIE rates, and US Section 301 tariff alerts.
+      </div>
+
+      <h2>1. Live Pay-Per-Event Compliance Actors &amp; MCP Endpoints</h2>
+      <div class="grid-2" style="margin: 16px 0;">
+        <div class="card">
+          <span class="card-tag">Global B2B Compliance MCP</span>
+          <h3>EU VIES VAT + Brazil BCB PTAX + US Federal Register</h3>
+          <ul class="feature-list">
+            <li><span class="check-dot">✓</span><span><strong>EU / XI / EL VIES VAT Check</strong>: $0.005 / check (includes automatic transient throttle retries)</span></li>
+            <li><span class="check-dot">✓</span><span><strong>Brazil BCB PTAX Official FX</strong>: $0.003 / rate (buy, sell, parity from <code>olinda.bcb.gov.br</code>)</span></li>
+            <li><span class="check-dot">✓</span><span><strong>US Federal Register Tariffs</strong>: $0.003 / rule (customs, Section 301, agency PDFs)</span></li>
+          </ul>
+          <div class="cta-row" style="margin-top: 12px;">
+            <a href="https://console.apify.com/actors/D38qmpKHwbjgfkySR" target="_blank" rel="noopener" class="btn btn-primary">Open Global B2B MCP on Apify ↗</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="card-tag emerald">Mexico DOF FX &amp; Gazette MCP</span>
+          <h3>Mexico Official Gazette (DOF), NOM &amp; USD/MXN FIX</h3>
+          <ul class="feature-list">
+            <li><span class="check-dot">✓</span><span><strong>Daily FX / UDIS / TIIE Snapshot</strong>: $0.005 / snapshot (Banxico / DOF FIX USD/MXN)</span></li>
+            <li><span class="check-dot">✓</span><span><strong>Federal Gazette &amp; NOM Notices</strong>: $0.004 / notice (tariffs, tenders, NOM codes)</span></li>
+            <li><span class="check-dot">✓</span><span><strong>Zero Proxy Overhead</strong>: Clean UTF-8 JSON normalized directly from official feeds</span></li>
+          </ul>
+          <div class="cta-row" style="margin-top: 12px;">
+            <a href="https://console.apify.com/actors/whSncuhuc3FrM3WRO" target="_blank" rel="noopener" class="btn btn-emerald">Open Mexico DOF MCP on Apify ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <h2>2. Connect to Claude Desktop, Cursor, or Windsurf via MCP</h2>
+      <p>Paste this configuration into your MCP client config (using your Apify token) to invoke all EU VIES, Brazil PTAX, Mexico DOF, and US Federal Register tools directly:</p>
+      <pre id="mcpSnippet" style="background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow:auto;font-size:13px;">{
+  "mcpServers": {
+    "b2b-compliance-fx-vat": {
+      "url": "https://mcp.apify.com?tools=D38qmpKHwbjgfkySR,whSncuhuc3FrM3WRO",
+      "headers": {
+        "Authorization": "Bearer &lt;YOUR_APIFY_API_TOKEN&gt;"
+      }
+    }
+  }
+}</pre>
+      <div class="cta-row" style="margin: 12px 0;">
+        <button id="copyMcpBtn" type="button" class="btn btn-primary">Copy MCP JSON Config</button>
+        <a href="./n8n-b2b-vat-ptax-workflow.json" download="n8n-b2b-vat-ptax-workflow.json" class="btn btn-emerald">Download Free n8n Workflow JSON ↓</a>
+      </div>
+      <div id="copyMcpStatus" style="font-size:13px;color:#047857;font-weight:700;min-height:20px;"></div>
+
+      <h2>3. Free n8n Workflow &amp; Browser Extension Integration</h2>
+      <ul>
+        <li><strong>Free n8n Template Included</strong>: Import <code>n8n-b2b-vat-ptax-workflow.json</code> into n8n to test direct Brazil BCB PTAX &amp; EU VIES calls side-by-side with the normalized Pay-Per-Event Apify actor.</li>
+        <li><strong>Need Amazon EU/UK Seller VAT Invoices Too?</strong> Run <a href="https://chromewebstore.google.com/detail/ligpmhcimochonjakjcbgohdoojckjgg" rel="noopener">Amazon EU/UK VAT Invoice Auditor</a> locally in Chrome ($19.99 one-time) or estimate missing VAT exposure with our <a href="./vat-reclaim-calculator.html">free VAT Reclaim Calculator</a>.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-bar" style="padding-top: 0;">
+        <p><a href="./index.html" style="color: #93c5fd;">Overview</a> · <a href="./vat-reclaim-calculator.html" style="color: #93c5fd;">VAT Reclaim Calculator</a> · <a href="./missing-vat-tool.html" style="color: #93c5fd;">Free VAT Request Tool</a> · <a href="./privacy.html" style="color: #93c5fd;">Privacy Policy</a> · <a href="./refund.html" style="color: #93c5fd;">14-Day Refund Policy</a> · Support: <a href="mailto:support@metamirror.club" style="color: #6ee7b7;">support@metamirror.club</a></p>
+        <p style="margin-top: 8px;">Independent accounting &amp; B2B compliance utility. © 2026 MetaMirror Tools.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("copyMcpBtn");
+      var snippet = document.getElementById("mcpSnippet");
+      var status = document.getElementById("copyMcpStatus");
+      if (btn && snippet && status) {
+        btn.addEventListener("click", async function () {
+          try {
+            await navigator.clipboard.writeText(snippet.textContent || "");
+            status.textContent = "Copied MCP config! Replace <YOUR_APIFY_API_TOKEN> with your Apify token.";
+          } catch (_err) {
+            status.textContent = "Copy failed — please select and copy the JSON block above.";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
