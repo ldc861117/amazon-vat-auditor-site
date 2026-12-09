@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Amazon EU/UK Missing VAT Exposure &amp; Reclaim Calculator (DE/UK/FR/IT/ES/NL)</title>
+  <meta name="description" content="Estimate unclaimed input VAT (Vorsteuerverlust / TVA perdue) from missing 3P Amazon VAT invoices across DE, UK, FR, IT, ES, NL, BE, PL, SE, IE, or paste order lines to flag non-deductible Order Summaries." />
+  <link rel="canonical" href="https://amazon-vat.metamirror.club/vat-reclaim-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Amazon EU/UK Missing VAT Exposure &amp; Reclaim Calculator" />
+  <meta property="og:description" content="Calculate monthly, quarterly, and annual lost input VAT from missing Amazon 3P seller invoices and audit order lines 100% locally in your browser." />
+  <meta property="og:url" content="https://amazon-vat.metamirror.club/vat-reclaim-calculator.html" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Amazon EU/UK Missing VAT Exposure & Reclaim Calculator","url":"https://amazon-vat.metamirror.club/vat-reclaim-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much input VAT is lost when an Amazon 3rd-party seller only provides an Order Summary?","acceptedAnswer":{"@type":"Answer","text":"Because EU and UK tax authorities (§ 14 UStG, HMRC Notice 700 §16, CGI art. 289) reject Order Summaries without a valid seller VAT number and tax breakdown, 100% of the embedded VAT (e.g. 19/119 in Germany or 20/120 in the UK and France) becomes non-deductible until you obtain the official VAT Invoice PDF."}},{"@type":"Question","name":"Does this calculator upload my Amazon spend or order numbers to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Both the Quick Exposure Estimator and the Order Line Self-Check run 100% locally in your browser via inline JavaScript, including UTF-8 BOM CSV export."}},{"@type":"Question","name":"How can I automate finding missing VAT PDFs across hundreds of Amazon EU/UK orders?","acceptedAnswer":{"@type":"Answer","text":"Install the Amazon EU/UK VAT Invoice Auditor Chrome extension to scan all 10 EU/UK Amazon stores locally, separate VAT Invoice PDFs from Order Summaries, and export a 4-sheet Excel workbook plus PDF ZIP."}}]}</script>
+  <style>
+    .mode-tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+    .mode-tab { padding:9px 16px; border-radius:9px; border:1px solid #cbd5e1; background:#fff; font-weight:700; font-size:14px; cursor:pointer; color:var(--slate-700); }
+    .mode-tab.active { background:var(--navy-900); color:#fff; border-color:var(--navy-900); }
+    .kpi-grid-4 { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin:16px 0; }
+    .kpi-box { border:1px solid var(--slate-200); border-radius:12px; padding:15px; background:var(--slate-50); }
+    .kpi-box.emerald { background:var(--emerald-50); border-color:#a7f3d0; }
+    .kpi-box.amber { background:var(--amber-50); border-color:#fde68a; }
+    .kpi-box.blue { background:var(--blue-50); border-color:#bfdbfe; }
+    .kpi-label { font-size:12px; font-weight:700; color:var(--slate-600); margin-bottom:4px; }
+    .kpi-val { font-size:22px; font-weight:800; color:var(--slate-900); line-height:1.25; }
+    .kpi-sub { font-size:12px; color:var(--slate-600); margin-top:4px; }
+    .calc-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; }
+    .calc-field label { display:block; font-size:13.5px; font-weight:700; color:var(--slate-700); margin-bottom:5px; }
+    .calc-field input[type="number"], .calc-field select { width:100%; padding:9px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:#fff; }
+    .calc-field input[type="range"] { width:100%; accent-color:var(--blue-600); }
+    .tool-table-wrap { overflow-x:auto; border:1px solid var(--slate-200); border-radius:10px; margin:14px 0; }
+    .tool-table { width:100%; border-collapse:collapse; font-size:13px; min-width:680px; }
+    .tool-table th, .tool-table td { padding:9px 10px; border-bottom:1px solid var(--slate-200); text-align:left; }
+    .tool-table th { background:var(--slate-100); font-weight:700; color:var(--slate-700); }
+    .badge { display:inline-block; padding:3px 8px; border-radius:999px; font-size:11.5px; font-weight:700; white-space:nowrap; }
+    .badge-ok { background:var(--emerald-50); color:#047857; border:1px solid #a7f3d0; }
+    .badge-warn { background:var(--amber-50); color:#b45309; border:1px solid #fde68a; }
+    .btn-sm { padding:7px 13px; font-size:13px; border-radius:8px; font-weight:700; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:var(--slate-800); }
+    .btn-sm:hover { background:var(--slate-100); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-link">
+        <span class="brand-icon" aria-hidden="true">€</span>
+        <span>
+          <span class="brand-title">Amazon EU/UK VAT Invoice Auditor</span>
+          <span class="brand-sub">Missing VAT Exposure &amp; Reclaim Calculator</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./vat-reclaim-calculator.html" class="active">VAT Reclaim Calculator</a>
+        <a href="./missing-vat-tool.html">Free VAT Request Tool</a>
+        <a href="./amazon-ust-rechnung-datev.html">DE § 14 UStG Ratgeber</a>
+        <a href="./amazon-facture-tva-manquante.html">FR Guide TVA</a>
+        <a href="./amazon-uk-hmrc-vat-invoice-xero.html">UK HMRC Guide</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="mailto:support@metamirror.club" class="support-pill">support@metamirror.club</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="legal-hero">
+    <div class="container">
+      <h1>Free Amazon EU/UK Missing VAT Exposure &amp; Reclaim Calculator</h1>
+      <p>Quantify lost input VAT (Vorsteuerverlust / TVA perdue / Unclaimed HMRC VAT) from missing 3rd-party VAT PDFs across DE, UK, FR, IT, ES, NL, BE, PL, SE &amp; IE — 100% browser-local</p>
+    </div>
+  </section>
+  <main class="container">
+    <article class="legal-body">
+      <div class="callout-box blue">
+        <strong>Why calculate missing VAT exposure?</strong> Under <strong>§ 14 UStG (DE)</strong>, <strong>HMRC Notice 700 §16 (UK)</strong>, and <strong>CGI art. 289 (FR)</strong>, an Amazon <em>Order Summary / Bestellübersicht</em> cannot be used to reclaim input VAT. Estimate your annual exposure below or paste order lines to audit individual orders.
+      </div>
+
+      <div class="mode-tabs" role="tablist" aria-label="Calculator Modes">
+        <button id="tabMode1" type="button" class="mode-tab active" role="tab" aria-selected="true">Mode 1: Quick Exposure Estimator</button>
+        <button id="tabMode2" type="button" class="mode-tab" role="tab" aria-selected="false">Mode 2: Paste Order Lines Self-Check</button>
+      </div>
+
+      <section id="panelMode1" aria-label="Quick Exposure Estimator">
+        <div class="card" style="padding:20px;">
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="countrySelect">Amazon Marketplace &amp; Standard VAT Rate</label>
+              <select id="countrySelect">
+                <option value="DE|19|EUR|€|1.08">Germany (amazon.de · 19% USt · EUR)</option>
+                <option value="UK|20|GBP|£|1.27">United Kingdom (amazon.co.uk · 20% VAT · GBP)</option>
+                <option value="FR|20|EUR|€|1.08">France (amazon.fr · 20% TVA · EUR)</option>
+                <option value="IT|22|EUR|€|1.08">Italy (amazon.it · 22% IVA · EUR)</option>
+                <option value="ES|21|EUR|€|1.08">Spain (amazon.es · 21% IVA · EUR)</option>
+                <option value="NL|21|EUR|€|1.08">Netherlands (amazon.nl · 21% BTW · EUR)</option>
+                <option value="BE|21|EUR|€|1.08">Belgium (amazon.com.be · 21% TVA/BTW · EUR)</option>
+                <option value="PL|23|PLN|zł|0.25">Poland (amazon.pl · 23% VAT · PLN)</option>
+                <option value="SE|25|SEK|kr|0.095">Sweden (amazon.se · 25% Moms · SEK)</option>
+                <option value="IE|23|EUR|€|1.08">Ireland (amazon.ie · 23% VAT · EUR)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="monthlySpend">Monthly Amazon Gross Spend (<span id="spendCurrLabel">EUR</span>)</label>
+              <input id="monthlySpend" type="number" min="0" step="50" value="3000" />
+            </div>
+            <div class="calc-field">
+              <label for="pct3p">3rd-Party Marketplace Orders: <strong id="pct3pVal">45%</strong></label>
+              <input id="pct3p" type="range" min="0" max="100" step="5" value="45" />
+            </div>
+            <div class="calc-field">
+              <label for="pctMissing">Missing VAT Invoice PDFs (among 3P): <strong id="pctMissingVal">35%</strong></label>
+              <input id="pctMissing" type="range" min="0" max="100" step="5" value="35" />
+            </div>
+          </div>
+
+          <div class="kpi-grid-4" aria-live="polite">
+            <div class="kpi-box amber">
+              <div class="kpi-label">Monthly Lost Input VAT</div>
+              <div class="kpi-val" id="mLostVat">€0</div>
+              <div class="kpi-sub">Vorsteuerverlust / TVA perdue / Unclaimed</div>
+            </div>
+            <div class="kpi-box amber">
+              <div class="kpi-label">Quarterly Lost Input VAT</div>
+              <div class="kpi-val" id="qLostVat">€0</div>
+              <div class="kpi-sub">At-risk per quarterly VAT return</div>
+            </div>
+            <div class="kpi-box emerald">
+              <div class="kpi-label">Annual Lost Input VAT</div>
+              <div class="kpi-val" id="yLostVat">€0</div>
+              <div class="kpi-sub">Recoverable by chasing missing 3P PDFs</div>
+            </div>
+            <div class="kpi-box blue">
+              <div class="kpi-label">ROI vs. $19.99 Lifetime Pro</div>
+              <div class="kpi-val" id="roiMultiple">0x ROI</div>
+              <div class="kpi-sub" id="roiSub">Annual reclaimed VAT vs. $19.99 one-time</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="panelMode2" style="display:none;" aria-label="Paste Order Lines Self-Check">
+        <div class="card" style="padding:20px;">
+          <div class="cta-row" style="margin-bottom:12px;">
+            <button id="loadSampleBtn" type="button" class="btn btn-primary">Load Sample EU/UK Orders (5 Lines)</button>
+            <button id="auditLinesBtn" type="button" class="btn-sm">Audit Pasted Lines</button>
+            <button id="downloadCsvBtn" type="button" class="btn-sm">Download Audit CSV (UTF-8 BOM)</button>
+          </div>
+          <label for="orderLinesInput" style="display:block; font-weight:700; margin-bottom:6px;">
+            Paste Order Lines (<code>Order ID, Gross Amount, Currency, Seller Type [Amazon/3P], Document Status [VAT Invoice PDF / Order Summary Only]</code>)
+          </label>
+          <textarea id="orderLinesInput" rows="5" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-family:monospace; font-size:12.5px;"></textarea>
+
+          <div class="kpi-grid-4" aria-live="polite">
+            <div class="kpi-box emerald">
+              <div class="kpi-label">Reclaimable VAT (Valid PDFs)</div>
+              <div class="kpi-val" id="m2ReclaimVal">€0.00</div>
+              <div class="kpi-sub" id="m2ReclaimSub">0 compliant orders</div>
+            </div>
+            <div class="kpi-box amber">
+              <div class="kpi-label">At-Risk VAT (Order Summary)</div>
+              <div class="kpi-val" id="m2RiskVal">€0.00</div>
+              <div class="kpi-sub" id="m2RiskSub">0 missing VAT PDFs flagged</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Compliance Rate</div>
+              <div class="kpi-val" id="m2RateVal">0%</div>
+              <div class="kpi-sub">Share of gross spend with valid VAT PDF</div>
+            </div>
+          </div>
+
+          <div class="tool-table-wrap">
+            <table class="tool-table" aria-label="Audited Order Lines">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Gross</th>
+                  <th>Seller</th>
+                  <th>Document Status</th>
+                  <th>Est. VAT</th>
+                  <th>Compliance &amp; Action</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="callout-box" style="margin-top:24px;">
+        <strong>Stop checking Amazon invoice popovers one by one across 10 EU/UK stores</strong><br />
+        Install <strong>Amazon EU/UK VAT Invoice Auditor</strong> to automatically flag every non-deductible Order Summary, generate 6-language 3P seller requests, and export a 4-sheet Excel workbook + cleanly named PDF ZIP locally in Chrome (Free 5 orders/mo · <strong>$19.99 Lifetime Pro</strong>).
+        <div class="cta-row" style="margin-top:14px;">
+          <a href="https://chromewebstore.google.com/detail/ligpmhcimochonjakjcbgohdoojckjgg" class="btn btn-emerald" target="_blank" rel="noopener">Install Free on Chrome Web Store →</a>
+          <a href="https://www.creem.io/payment/prod_2Bji9suyA6S620cp8afNzJ" class="btn btn-primary" target="_blank" rel="noopener">Get Lifetime Pro ($19.99 One-Time) ↗</a>
+          <a href="./missing-vat-tool.html" class="btn-sm" style="text-decoration:none;">Open 6-Language VAT Request Tool →</a>
+        </div>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <ul>
+        <li><strong>Why does an Order Summary / Bestellübersicht trigger VAT loss?</strong> Under § 14 UStG (DE), HMRC Notice 700 §16 (UK), and CGI art. 289 (FR), tax auditors disallow input VAT claims supported only by an Order Summary because it omits the seller's VAT registration number and statutory invoice breakdown.</li>
+        <li><strong>Which VAT rates are used in Mode 2 order-line audits?</strong> Mode 2 uses the marketplace VAT rate selected in Mode 1 (or defaults EUR to 19%, GBP to 20%, PLN to 23%, SEK to 25% when currencies are mixed) via the exact VAT-inclusive formula <code>Gross × Rate / (1 + Rate)</code>.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-bar" style="padding-top: 0;">
+        <p><a href="./index.html" style="color: #93c5fd;">Overview</a> · <a href="./missing-vat-tool.html" style="color: #93c5fd;">Free VAT Request Tool</a> · <a href="./amazon-ust-rechnung-datev.html" style="color: #93c5fd;">DE § 14 UStG</a> · <a href="./amazon-facture-tva-manquante.html" style="color: #93c5fd;">FR TVA</a> · <a href="./amazon-uk-hmrc-vat-invoice-xero.html" style="color: #93c5fd;">UK HMRC</a> · <a href="./privacy.html" style="color: #93c5fd;">Privacy</a> · Support: <a href="mailto:support@metamirror.club" style="color: #6ee7b7;">support@metamirror.club</a></p>
+        <p style="margin-top: 8px;">Independent accounting utility not affiliated with Amazon.com, Inc. or Amazon EU S.a.r.L. © 2026 MetaMirror Tools.</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      const SAMPLE_LINES = [
+        "305-7741029-8831044, 480.00, EUR, 3P, Order Summary Only",
+        "305-9182736-4410293, 1190.00, EUR, Amazon, VAT Invoice PDF",
+        "203-5519204-7721839, 360.00, GBP, 3P, Order Summary Only",
+        "404-1120394-6620192, 600.00, EUR, 3P, VAT Invoice PDF",
+        "402-8837162-1928374, 297.50, EUR, 3P, Bestellübersicht (Missing PDF)"
+      ].join("\n");
+
+      const CURR_RATES = { EUR: 0.19, GBP: 0.20, PLN: 0.23, SEK: 0.25 };
+      const CURR_SYM = { EUR: "€", GBP: "£", PLN: "zł", SEK: "kr" };
+
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function fmtMoney(val, sym) {
+        return sym + val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function getCountryInfo() {
+        const parts = document.getElementById("countrySelect").value.split("|");
+        return { code: parts[0], ratePct: Number(parts[1]), curr: parts[2], sym: parts[3], fxUsd: Number(parts[4]) };
+      }
+
+      function updateMode1() {
+        const c = getCountryInfo();
+        const spend = Math.max(0, Number(document.getElementById("monthlySpend").value || 0));
+        const p3p = Number(document.getElementById("pct3p").value || 0);
+        const pMiss = Number(document.getElementById("pctMissing").value || 0);
+
+        document.getElementById("spendCurrLabel").textContent = c.curr;
+        document.getElementById("pct3pVal").textContent = p3p + "%";
+        document.getElementById("pctMissingVal").textContent = pMiss + "%";
+
+        const rate = c.ratePct / 100;
+        const mLost = spend * (rate / (1 + rate)) * (p3p / 100) * (pMiss / 100);
+        const qLost = mLost * 3;
+        const yLost = mLost * 12;
+        const yLostUsd = yLost * c.fxUsd;
+        const roi = yLostUsd / 19.99;
+
+        document.getElementById("mLostVat").textContent = fmtMoney(mLost, c.sym);
+        document.getElementById("qLostVat").textContent = fmtMoney(qLost, c.sym);
+        document.getElementById("yLostVat").textContent = fmtMoney(yLost, c.sym);
+        document.getElementById("roiMultiple").textContent = roi >= 1 ? Math.round(roi) + "x ROI" : roi.toFixed(1) + "x ROI";
+        document.getElementById("roiSub").textContent = yLost > 0
+          ? "≈ $" + Math.round(yLostUsd).toLocaleString() + "/yr vs. $19.99 one-time license"
+          : "Enter spend > 0 to compute payback";
+      }
+
+      function setMode(mode) {
+        const is1 = mode === 1;
+        document.getElementById("panelMode1").style.display = is1 ? "block" : "none";
+        document.getElementById("panelMode2").style.display = is1 ? "none" : "block";
+        document.getElementById("tabMode1").classList.toggle("active", is1);
+        document.getElementById("tabMode2").classList.toggle("active", !is1);
+        document.getElementById("tabMode1").setAttribute("aria-selected", String(is1));
+        document.getElementById("tabMode2").setAttribute("aria-selected", String(!is1));
+      }
+      function parseOrderLines() {
+        const selected = getCountryInfo();
+        const raw = (document.getElementById("orderLinesInput").value || "").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        return raw.map(function (line) {
+          const cols = (line.indexOf("\t") !== -1 ? line.split("\t") : line.split(",")).map(function (c) { return c.trim(); });
+          const orderId = cols[0] || "UNKNOWN";
+          const gross = Math.max(0, Number(String(cols[1] || "0").replace(/[^0-9.-]/g, "")) || 0);
+          const curr = (cols[2] || selected.curr).toUpperCase();
+          const seller = cols[3] || "3P";
+          const docStatus = cols[4] || "Order Summary Only";
+          const isValidPdf = /vat invoice|credit note|rechnung|facture|fattura|factura|btw-factuur/i.test(docStatus) && !/summary|bestellübersicht|récapitulatif|missing|only/i.test(docStatus);
+          const rate = curr === selected.curr ? (selected.ratePct / 100) : (CURR_RATES[curr] || 0.20);
+          const sym = CURR_SYM[curr] || (curr + " ");
+          const estVat = gross * (rate / (1 + rate));
+          return { orderId: orderId, gross: gross, curr: curr, sym: sym, seller: seller, docStatus: docStatus, isValidPdf: isValidPdf, estVat: estVat };
+        });
+      }
+
+      function renderAudit() {
+        const rows = parseOrderLines();
+        const selected = getCountryInfo();
+        let validGross = 0, totalGross = 0, okCount = 0, riskCount = 0;
+        const reclaimByCurr = {}, riskByCurr = {};
+
+        rows.forEach(function (r) {
+          totalGross += r.gross;
+          if (r.isValidPdf) {
+            okCount += 1; validGross += r.gross;
+            reclaimByCurr[r.sym] = (reclaimByCurr[r.sym] || 0) + r.estVat;
+          } else {
+            riskCount += 1;
+            riskByCurr[r.sym] = (riskByCurr[r.sym] || 0) + r.estVat;
+          }
+        });
+
+        const fmtMap = function (m, fallbackSym) {
+          const keys = Object.keys(m);
+          return keys.length ? keys.map(function (k) { return fmtMoney(m[k], k); }).join(" + ") : fmtMoney(0, fallbackSym);
+        };
+        document.getElementById("m2ReclaimVal").textContent = fmtMap(reclaimByCurr, selected.sym);
+        document.getElementById("m2ReclaimSub").textContent = okCount + " compliant order(s) with VAT PDF";
+        document.getElementById("m2RiskVal").textContent = fmtMap(riskByCurr, selected.sym);
+        document.getElementById("m2RiskSub").textContent = riskCount + " non-deductible Order Summary row(s)";
+        document.getElementById("m2RateVal").textContent = totalGross > 0 ? Math.round((validGross / totalGross) * 100) + "%" : "0%";
+
+        document.getElementById("auditTableBody").innerHTML = rows.map(function (r) {
+          const action = r.isValidPdf
+            ? '<span class="badge badge-ok">Deductible VAT PDF</span>'
+            : '<span class="badge badge-warn">Non-Deductible (§ 14 UStG / HMRC / CGI)</span> <a href="./missing-vat-tool.html?orderID=' + encodeURIComponent(r.orderId) + '" style="font-size:12px;font-weight:700;margin-left:6px;">Request VAT PDF ↗</a>';
+          return "<tr><td><code>" + esc(r.orderId) + "</code></td><td>" + fmtMoney(r.gross, r.sym) + " (" + esc(r.curr) + ")</td><td>" + esc(r.seller) + "</td><td>" + esc(r.docStatus) + "</td><td><strong>" + fmtMoney(r.estVat, r.sym) + "</strong></td><td>" + action + "</td></tr>";
+        }).join("") || '<tr><td colspan="6" style="text-align:center;color:#64748b;">Paste order lines above or click Load Sample EU/UK Orders.</td></tr>';
+        return rows;
+      }
+
+      document.getElementById("downloadCsvBtn").addEventListener("click", function () {
+        const rows = parseOrderLines();
+        const csvCell = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; };
+        const lines = [["Order ID", "Gross Amount", "Currency", "Seller Type", "Document Status", "Estimated VAT", "Deductible Status", "Action URL"].map(csvCell).join(",")].concat(rows.map(function (r) {
+          return [r.orderId, r.gross.toFixed(2), r.curr, r.seller, r.docStatus, r.estVat.toFixed(2), r.isValidPdf ? "Deductible" : "At-Risk (Order Summary)", r.isValidPdf ? "" : "https://amazon-vat.metamirror.club/missing-vat-tool.html?orderID=" + encodeURIComponent(r.orderId)].map(csvCell).join(",");
+        }));
+        const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "amazon_vat_exposure_audit.csv";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      });
+
+      ["countrySelect", "monthlySpend", "pct3p", "pctMissing"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", function () { updateMode1(); renderAudit(); });
+        document.getElementById(id).addEventListener("change", function () { updateMode1(); renderAudit(); });
+      });
+      document.getElementById("tabMode1").addEventListener("click", function () { setMode(1); });
+      document.getElementById("tabMode2").addEventListener("click", function () { setMode(2); });
+      document.getElementById("loadSampleBtn").addEventListener("click", function () { document.getElementById("orderLinesInput").value = SAMPLE_LINES; renderAudit(); });
+      document.getElementById("auditLinesBtn").addEventListener("click", renderAudit);
+      document.getElementById("orderLinesInput").value = SAMPLE_LINES;
+      updateMode1();
+      renderAudit();
+    })();
+  </script>
+</body>
+</html>
