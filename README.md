@@ -6,6 +6,7 @@
 - 🧩 **Chrome Web Store**: https://chromewebstore.google.com/detail/ligpmhcimochonjakjcbgohdoojckjgg
 - 🧮 **Free Missing VAT Exposure & Reclaim Calculator (DE/UK/FR/IT/ES/NL)**: https://amazon-vat.metamirror.club/vat-reclaim-calculator.html
 - 🛠️ **Free Web Tool (6-Language Missing VAT Invoice Request Generator)**: https://amazon-vat.metamirror.club/missing-vat-tool.html
+- ⚡ **B2B EU VIES VAT, Brazil BCB PTAX & Mexico DOF FX API / MCP (+ Free n8n Workflow)**: https://amazon-vat.metamirror.club/b2b-vat-ptax-api-mcp.html
 - 🇩🇪 **DE § 14 UStG Ratgeber**: https://amazon-vat.metamirror.club/amazon-ust-rechnung-datev.html
 - 🇫🇷 **FR Guide Facture TVA Manquante**: https://amazon-vat.metamirror.club/amazon-facture-tva-manquante.html
 - 🇬🇧 **UK HMRC & Xero/QuickBooks VAT Guide**: https://amazon-vat.metamirror.club/amazon-uk-hmrc-vat-invoice-xero.html
