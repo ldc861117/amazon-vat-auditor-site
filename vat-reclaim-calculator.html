@@ -54,6 +54,7 @@
         <a href="./index.html">Overview</a>
         <a href="./vat-reclaim-calculator.html" class="active">VAT Reclaim Calculator</a>
         <a href="./missing-vat-tool.html">Free VAT Request Tool</a>
+        <a href="./b2b-vat-ptax-api-mcp.html">B2B VAT &amp; FX API/MCP</a>
         <a href="./amazon-ust-rechnung-datev.html">DE § 14 UStG Ratgeber</a>
         <a href="./amazon-facture-tva-manquante.html">FR Guide TVA</a>
         <a href="./amazon-uk-hmrc-vat-invoice-xero.html">UK HMRC Guide</a>
@@ -77,7 +78,7 @@
 
       <div class="mode-tabs" role="tablist" aria-label="Calculator Modes">
         <button id="tabMode1" type="button" class="mode-tab active" role="tab" aria-selected="true">Mode 1: Quick Exposure Estimator</button>
-        <button id="tabMode2" type="button" class="mode-tab" role="tab" aria-selected="false">Mode 2: Paste Order Lines Self-Check</button>
+        <button id="tabMode2" type="button" class="mode-tab" role="tab" aria-selected="false">Mode 2: Raw Orders Paste / CSV Auto-Audit</button>
       </div>
 
       <section id="panelMode1" aria-label="Quick Exposure Estimator">
@@ -139,12 +140,14 @@
       <section id="panelMode2" style="display:none;" aria-label="Paste Order Lines Self-Check">
         <div class="card" style="padding:20px;">
           <div class="cta-row" style="margin-bottom:12px;">
-            <button id="loadSampleBtn" type="button" class="btn btn-primary">Load Sample EU/UK Orders (5 Lines)</button>
-            <button id="auditLinesBtn" type="button" class="btn-sm">Audit Pasted Lines</button>
+            <button id="uploadCsvBtn" type="button" class="btn btn-primary">📂 Upload Amazon Orders CSV</button>
+            <input id="amazonCsvInput" type="file" accept=".csv,.tsv,.txt" style="display:none;" />
+            <button id="auditLinesBtn" type="button" class="btn btn-emerald">Audit Raw Page Text / CSV</button>
+            <button id="loadSampleBtn" type="button" class="btn-sm">Load 5 Sample Orders</button>
             <button id="downloadCsvBtn" type="button" class="btn-sm">Download Audit CSV (UTF-8 BOM)</button>
           </div>
           <label for="orderLinesInput" style="display:block; font-weight:700; margin-bottom:6px;">
-            Paste Order Lines (<code>Order ID, Gross Amount, Currency, Seller Type [Amazon/3P], Document Status [VAT Invoice PDF / Order Summary Only]</code>)
+            Paste Raw Amazon Orders Page Text (<code>Ctrl+A / Cmd+A</code> on amazon.de/.co.uk/.fr) OR CSV Lines
           </label>
           <textarea id="orderLinesInput" rows="5" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-family:monospace; font-size:12.5px;"></textarea>
 
@@ -191,6 +194,13 @@
           <a href="https://chromewebstore.google.com/detail/ligpmhcimochonjakjcbgohdoojckjgg" class="btn btn-emerald" target="_blank" rel="noopener">Install Free on Chrome Web Store →</a>
           <a href="https://www.creem.io/payment/prod_2Bji9suyA6S620cp8afNzJ" class="btn btn-primary" target="_blank" rel="noopener">Get Lifetime Pro ($19.99 One-Time) ↗</a>
           <a href="./missing-vat-tool.html" class="btn-sm" style="text-decoration:none;">Open 6-Language VAT Request Tool →</a>
+        </div>
+      </div>
+
+      <div class="callout-box emerald" style="margin-top:16px;">
+        <strong>Crowd-Test Bounty (Free Lifetime Pro):</strong> Amazon marketplace layout changed or 0 orders detected? Send a 1-click anonymized layout report (zero order IDs or personal data needed) and receive a <strong>FREE Lifetime Pro license key ($19.99 value)</strong>.
+        <div class="cta-row" style="margin-top:10px;">
+          <a href="mailto:support@metamirror.club?subject=%5BAmazon%20VAT%20DOM%20Report%5D%20Layout%20Check%20(Free%20Pro%20Bounty)&amp;body=Amazon%20Store%20(.de%2F.co.uk%2F.fr%2Fetc.)%3A%0ASymptom%20(no%20personal%20order%20IDs%20needed)%3A" class="btn-sm" style="text-decoration:none;">Report Layout Mismatch (Free Pro Key Bounty) →</a>
         </div>
       </div>
 
@@ -271,22 +281,62 @@
         document.getElementById("tabMode1").setAttribute("aria-selected", String(is1));
         document.getElementById("tabMode2").setAttribute("aria-selected", String(!is1));
       }
+      function parseSmartAmount(txt, fallbackCurr, selected) {
+        const s = String(txt || "").trim();
+        let curr = fallbackCurr || selected.curr;
+        if (/£|GBP/i.test(s)) curr = "GBP";
+        else if (/€|EUR/i.test(s)) curr = "EUR";
+        else if (/kr|SEK/i.test(s)) curr = "SEK";
+        else if (/zł|PLN/i.test(s)) curr = "PLN";
+        let num = s.replace(/[^\d.,-]/g, "");
+        if (num.lastIndexOf(",") > num.lastIndexOf(".")) num = num.replace(/\./g, "").replace(",", ".");
+        else num = num.replace(/,/g, "");
+        const val = Math.max(0, Number.parseFloat(num) || 0);
+        return { amount: val, curr: curr };
+      }
+
       function parseOrderLines() {
         const selected = getCountryInfo();
-        const raw = (document.getElementById("orderLinesInput").value || "").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
-        return raw.map(function (line) {
+        const text = String(document.getElementById("orderLinesInput").value || "").trim();
+        if (!text) return [];
+        const lines = text.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+        const isStructured = lines.every(function (l) { return l.indexOf(",") !== -1 || l.indexOf("\t") !== -1; });
+        const orderMatches = Array.from(text.matchAll(/\b((?:D\d{2}|\d{3})-\d{7}-\d{7})\b/g));
+        if (!isStructured && orderMatches.length > 0) {
+          const seen = new Set(), out = [];
+          for (let i = 0; i < orderMatches.length; i++) {
+            const oid = orderMatches[i][1];
+            if (seen.has(oid)) continue;
+            seen.add(oid);
+            const start = Math.max(0, orderMatches[i].index - 220);
+            const end = i + 1 < orderMatches.length ? Math.min(orderMatches[i + 1].index, orderMatches[i].index + 420) : Math.min(text.length, orderMatches[i].index + 420);
+            const seg = text.slice(start, end);
+            const mAmt = seg.match(/(?:€|£|EUR|GBP|SEK|PLN)\s*\d[\d.,]*|\d[\d.,]*\s*(?:€|£|EUR|GBP|kr|zł)/i);
+            const parsedAmt = parseSmartAmount(mAmt ? mAmt[0] : "0", selected.curr, selected);
+            const hasRequestOrSummary = /order summary|bestellübersicht|récapitulatif|request invoice|rechnung anfordern|demander une facture/i.test(seg);
+            const hasVatDoc = !hasRequestOrSummary && /vat invoice|credit note|rechnung|facture|fattura|factura|btw-factuur/i.test(seg);
+            const docStatus = hasVatDoc ? "VAT Invoice PDF" : (hasRequestOrSummary ? "Order Summary / Request Only" : "Missing VAT PDF");
+            const seller = /amazon eu|amazon retail/i.test(seg) ? "Amazon" : "3P";
+            const rate = parsedAmt.curr === selected.curr ? (selected.ratePct / 100) : (CURR_RATES[parsedAmt.curr] || 0.20);
+            const sym = CURR_SYM[parsedAmt.curr] || (parsedAmt.curr + " ");
+            out.push({ orderId: oid, gross: parsedAmt.amount, curr: parsedAmt.curr, sym: sym, seller: seller, docStatus: docStatus, isValidPdf: hasVatDoc, estVat: parsedAmt.amount * (rate / (1 + rate)) });
+          }
+          return out;
+        }
+        return lines.map(function (line) {
           const cols = (line.indexOf("\t") !== -1 ? line.split("\t") : line.split(",")).map(function (c) { return c.trim(); });
-          const orderId = cols[0] || "UNKNOWN";
-          const gross = Math.max(0, Number(String(cols[1] || "0").replace(/[^0-9.-]/g, "")) || 0);
-          const curr = (cols[2] || selected.curr).toUpperCase();
-          const seller = cols[3] || "3P";
-          const docStatus = cols[4] || "Order Summary Only";
-          const isValidPdf = /vat invoice|credit note|rechnung|facture|fattura|factura|btw-factuur/i.test(docStatus) && !/summary|bestellübersicht|récapitulatif|missing|only/i.test(docStatus);
-          const rate = curr === selected.curr ? (selected.ratePct / 100) : (CURR_RATES[curr] || 0.20);
-          const sym = CURR_SYM[curr] || (curr + " ");
-          const estVat = gross * (rate / (1 + rate));
-          return { orderId: orderId, gross: gross, curr: curr, sym: sym, seller: seller, docStatus: docStatus, isValidPdf: isValidPdf, estVat: estVat };
-        });
+          if (/^order\s*id$/i.test(cols[0])) return null;
+          const oidMatch = line.match(/\b((?:D\d{2}|\d{3})-\d{7}-\d{7})\b/);
+          const orderId = oidMatch ? oidMatch[1] : (cols[0] || "UNKNOWN");
+          const amtCol = cols.find(function (c) { return /[€£\d]/.test(c) && !/\d{3}-\d{7}-\d{7}/.test(c) && parseSmartAmount(c, selected.curr, selected).amount > 0; }) || cols[1] || "0";
+          const parsedAmt = parseSmartAmount(amtCol, cols[2] ? cols[2].toUpperCase() : selected.curr, selected);
+          const seller = cols[3] || (/amazon eu/i.test(line) ? "Amazon" : "3P");
+          const docStatus = cols[4] || (/vat invoice|rechnung|facture/i.test(line) && !/summary|anfordern|request/i.test(line) ? "VAT Invoice PDF" : "Order Summary Only");
+          const isValidPdf = /vat invoice|credit note|rechnung|facture|fattura|factura|btw-factuur/i.test(docStatus) && !/summary|bestellübersicht|récapitulatif|missing|only|request|anfordern/i.test(docStatus);
+          const rate = parsedAmt.curr === selected.curr ? (selected.ratePct / 100) : (CURR_RATES[parsedAmt.curr] || 0.20);
+          const sym = CURR_SYM[parsedAmt.curr] || (parsedAmt.curr + " ");
+          return { orderId: orderId, gross: parsedAmt.amount, curr: parsedAmt.curr, sym: sym, seller: seller, docStatus: docStatus, isValidPdf: isValidPdf, estVat: parsedAmt.amount * (rate / (1 + rate)) };
+        }).filter(Boolean);
       }
 
       function renderAudit() {
@@ -344,6 +394,18 @@
       });
       document.getElementById("tabMode1").addEventListener("click", function () { setMode(1); });
       document.getElementById("tabMode2").addEventListener("click", function () { setMode(2); });
+      document.getElementById("uploadCsvBtn").addEventListener("click", function () { document.getElementById("amazonCsvInput").click(); });
+      document.getElementById("amazonCsvInput").addEventListener("change", function (e) {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          document.getElementById("orderLinesInput").value = String(ev.target.result || "");
+          renderAudit();
+        };
+        reader.readAsText(f);
+        e.target.value = "";
+      });
       document.getElementById("loadSampleBtn").addEventListener("click", function () { document.getElementById("orderLinesInput").value = SAMPLE_LINES; renderAudit(); });
       document.getElementById("auditLinesBtn").addEventListener("click", renderAudit);
       document.getElementById("orderLinesInput").value = SAMPLE_LINES;
