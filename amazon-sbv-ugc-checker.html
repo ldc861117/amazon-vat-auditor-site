@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon SBV &amp; Paid UGC Brief Pre-Checker (Local Browser Tool)</title>
+  <meta name="description" content="Zero-upload browser checker for Amazon Sponsored Brands Video specs, iPhone HEVC/Dolby Vision codec risk, opening frame quality, letterbox bars, and gemini-decision-1 token cost estimation." />
+  <link rel="canonical" href="https://amazon-vat.metamirror.club/amazon-sbv-ugc-checker.html" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+    .tool-field label { display: block; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .tool-field input, .tool-field textarea, .tool-field select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 14px; background: #fff; }
+    .drop-zone { border: 2px dashed #94a3b8; border-radius: 12px; padding: 24px; text-align: center; background: #f8fafc; cursor: pointer; margin: 12px 0; }
+    .drop-zone.dragover { border-color: #2563eb; background: #eff6ff; }
+    .audit-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14px; }
+    .audit-table th, .audit-table td { border-bottom: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: top; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .badge-pass { background: #ecfdf5; color: #059669; }
+    .badge-warn { background: #fffbeb; color: #b45309; }
+    .badge-fail { background: #fef2f2; color: #b91c1c; }
+    .preview-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin-top: 12px; }
+    .preview-row video, .preview-row canvas { max-width: 320px; width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; background: #0f172a; }
+    pre.json-box { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12px; max-height: 240px; margin-top: 10px; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+    .kpi-mini { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; }
+    .kpi-mini strong { display: block; font-size: 18px; color: #0f234b; }
+    .kpi-mini span { font-size: 12px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-link"><span class="brand-icon">€</span><span><span class="brand-title">Amazon EU/UK VAT Invoice Auditor</span><span class="brand-sub">SBV &amp; UGC Local Pre-Checker</span></span></a>
+      <nav class="nav-links">
+        <a href="./index.html">Overview</a>
+        <a href="./vat-reclaim-calculator.html">VAT Reclaim Calculator</a>
+        <a href="./missing-vat-tool.html">VAT Request Tool</a>
+        <a href="./eu-einvoice-excel-reconciler.html">EU E-Invoice Reconciler</a>
+        <a href="./amazon-sbv-ugc-checker.html" class="active">SBV/UGC Checker</a>
+        <a href="./refund.html">Refund</a>
+        <a href="mailto:support@metamirror.club" class="support-pill">support@metamirror.club</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="legal-hero">
+    <div class="container">
+      <h1>Amazon SBV &amp; Paid UGC Brief Pre-Checker</h1>
+      <p>100% browser-local technical spec audit, HEVC/Dolby Vision container scan, frame luminance check &amp; token cost planner</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="legal-body">
+      <div class="callout-box amber">
+        <strong>Honest Scope Notice:</strong> Technical spec &amp; brief pre-check only — does <strong>NOT</strong> guarantee ad or platform approval. Videos are inspected locally inside your browser; zero video bytes are uploaded by default.
+      </div>
+
+      <h2>1. Local Video File &amp; Brief Check</h2>
+      <div id="dropZone" class="drop-zone">
+        <strong>Drop an MP4 / MOV video here, or click to select</strong>
+        <p style="font-size:13px;color:#64748b;margin-top:4px;">Checks ISO BMFF <code>ftyp</code>/codec markers (<code>hvc1</code>/<code>dvh1</code>/<code>avc1</code>), 16:9 ratio, 6–45s duration, 500 MB limit, black first frame &amp; letterbox bars.</p>
+        <input id="videoInput" type="file" accept="video/*,.mp4,.mov,.m4v,.webm" style="margin-top:10px;" />
+      </div>
+      <div class="tool-field">
+        <label for="briefText">Paid UGC Brief / Ad Script Copy (optional claim term scan)</label>
+        <textarea id="briefText" rows="3" placeholder="Paste script, voiceover, or creator brief here to scan for risky claim terms (e.g., #1, cure, guaranteed)..."></textarea>
+      </div>
+      <div class="cta-row" style="margin-top:12px;">
+        <button id="runAuditBtn" type="button" class="btn btn-primary">Run Local Spec Audit</button>
+        <button id="exportCsvBtn" type="button" class="btn btn-emerald" disabled>Export Audit CSV</button>
+      </div>
+      <div id="fileStatus" style="margin-top:8px;font-size:13px;color:#475569;"></div>
+      <div id="codecWarn" class="callout-box amber" style="display:none;"></div>
+      <div class="preview-row" id="previewRow" style="display:none;">
+        <div><strong style="font-size:13px;">Video Preview (local only)</strong><br /><video id="videoEl" controls muted playsinline></video></div>
+        <div><strong style="font-size:13px;">Sampled Opening Frame (Canvas)</strong><br /><canvas id="frameCanvas" width="320" height="180"></canvas></div>
+      </div>
+      <table class="audit-table" id="auditTable" style="display:none;">
+        <thead><tr><th>Check</th><th>Status</th><th>Details</th></tr></thead>
+        <tbody id="auditBody"></tbody>
+      </table>
+
+      <h2>2. Two-Stage Token &amp; COGS Planner (<code>gemini-decision-1</code> → <code>gemini-3.5-flash-lite</code>)</h2>
+      <p style="font-size:14px;color:#475569;">Formula: <code>durationSec * (fps * (highDetail ? 280 : 70) + (hasAudio ? 32 : 0)) + questionCount * 50</code>. Enforces a 16,000-token context guard and models realistic 60%–85% Stage-2 escalation rates.</p>
+      <div class="tool-grid">
+        <div class="tool-field"><label for="estDur">Duration (seconds)</label><input id="estDur" type="number" min="1" max="600" value="30" /></div>
+        <div class="tool-field"><label for="estFps">Sample FPS</label><input id="estFps" type="number" min="0.1" max="5" step="0.1" value="1" /></div>
+        <div class="tool-field"><label for="estQ">Rubric Questions</label><input id="estQ" type="number" min="1" max="200" value="20" /></div>
+        <div class="tool-field"><label for="estDetail">Frame Detail</label><select id="estDetail"><option value="0">Standard (70 tok/frame)</option><option value="1">High Detail (280 tok/frame)</option></select></div>
+        <div class="tool-field"><label for="estAudio">Audio Track</label><select id="estAudio"><option value="1">Include Audio (32 tok/s)</option><option value="0">No Audio (0 tok/s)</option></select></div>
+      </div>
+      <div id="tokenGuardWarn" class="callout-box amber" style="display:none;"></div>
+      <div class="kpi-strip">
+        <div class="kpi-mini"><strong id="kpiTokens">-</strong><span>Stage-1 Tokens</span></div>
+        <div class="kpi-mini"><strong id="kpiD1Usd">-</strong><span>Decision-1 Est. ($0.10/1M)</span></div>
+        <div class="kpi-mini"><strong id="kpiS2Usd">-</strong><span>Stage-2 Midpoint (60%–85% trig.)</span></div>
+        <div class="kpi-mini"><strong id="kpiCombinedUsd">-</strong><span>Combined Est. COGS / video</span></div>
+      </div>
+
+      <h2>3. Optional BYOK Brief Rubric Payload (Browser Memory Only)</h2>
+      <div class="callout-box blue">
+        <strong>Privacy Guarantee:</strong> If you optionally enter your own API key below to test a closed yes/no rubric, it remains strictly in browser memory for the current tab session. It is never persisted to <code>localStorage</code>, cookies, or sent to our servers.
+      </div>
+      <div class="tool-grid">
+        <div class="tool-field"><label for="byokKey">API Key (optional, memory-only)</label><input id="byokKey" type="password" autocomplete="off" placeholder="Never saved or transmitted to our servers" /></div>
+        <div class="tool-field"><label for="byokModel">Stage-1 Model ID</label><input id="byokModel" type="text" value="gemini-decision-1" /></div>
+      </div>
+      <div class="tool-field">
+        <label for="byokRules">Closed Yes/No Rubric Questions (one per line)</label>
+        <textarea id="byokRules" rows="3">Does the clip show the product clearly within the first 3 seconds?
+Is spoken or overlaid copy free of prohibited absolute claims?
+Does the ending include a clear single call-to-action?</textarea>
+      </div>
+      <pre class="json-box" id="payloadPreview"></pre>
+
+      <div class="card" style="margin-top:24px;border-color:#2563eb;">
+        <span class="card-tag">Agency &amp; Seller Batch Concierge</span>
+        <h3>Need 250 Videos Pre-Checked Before Launch?</h3>
+        <p><strong>$49 / 250 videos</strong> — manual + scripted technical spec check, HEVC/codec flag report, brief claim-term scan, and UTF-8 CSV handoff. Delivered within 48 hours.</p>
+        <p style="font-size:13px;color:#475569;"><strong>14-Day Refund Policy:</strong> Eligible for a full refund within 14 calendar days per our <a href="./refund.html">14-day refund policy</a>. Technical spec &amp; brief pre-check only — does NOT guarantee ad or platform approval.</p>
+        <div class="cta-row" style="margin-top:12px;">
+          <a href="mailto:support@metamirror.club?subject=Batch%20SBV%2FUGC%20Pre-Check%20(%2449%20%2F%20250%20videos)" class="btn btn-primary">Request Batch Concierge ($49 / 250) →</a>
+          <a href="./eu-einvoice-excel-reconciler.html" class="btn btn-emerald">Try EU E-Invoice Reconciler</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-bar">
+        Technical spec &amp; brief pre-check only — does NOT guarantee ad or platform approval. All default checks run 100% locally in your browser. Questions or refunds: <a href="mailto:support@metamirror.club">support@metamirror.club</a> · <a href="./refund.html">14-Day Refund Policy</a> · <a href="./privacy.html">Privacy</a>.
+      </div>
+    </div>
+  </footer>
+  <script type="module">
+    import {
+      inspectMp4ContainerBytes,
+      analyzeFramePixels,
+      auditAmazonSbvSpec,
+      scanBriefBannedTerms,
+      estimateDecision1VideoTokens,
+      buildDecision1BriefPayload,
+      exportUgcAuditCsv,
+    } from './sbv_ugc_core.mjs';
+
+    const $ = (id) => document.getElementById(id);
+    let selectedFile = null;
+    let lastCsvRows = [];
+    let currentObjUrl = null;
+    let memoryApiKey = '';
+
+    $('byokKey').addEventListener('input', (e) => {
+      memoryApiKey = e.target.value;
+      updatePayloadPreview();
+    });
+
+    function updateEstimator() {
+      const est = estimateDecision1VideoTokens({
+        durationSec: Number($('estDur').value),
+        fps: Number($('estFps').value),
+        highDetail: $('estDetail').value === '1',
+        hasAudio: $('estAudio').value === '1',
+        questionCount: Number($('estQ').value),
+      });
+      $('kpiTokens').textContent = est.totalTokens.toLocaleString();
+      $('kpiD1Usd').textContent = `$${est.decision1Usd.toFixed(5)}`;
+      $('kpiS2Usd').textContent = `$${est.estimatedStage2FlashLiteUsd.toFixed(5)}`;
+      $('kpiCombinedUsd').textContent = `$${est.combinedCogsUsd.toFixed(5)}`;
+      const warn = $('tokenGuardWarn');
+      if (est.exceeds16kGuard) {
+        warn.style.display = 'block';
+        warn.textContent = `16,000-token context guard triggered (${est.totalTokens.toLocaleString()} tokens). Lower sample FPS, switch to standard detail, or split long clips before Stage 1.`;
+      } else {
+        warn.style.display = 'none';
+      }
+      return est;
+    }
+
+    function updatePayloadPreview() {
+      const rules = $('byokRules').value.split('\n').map((s) => s.trim()).filter(Boolean);
+      const payload = buildDecision1BriefPayload({
+        briefText: $('briefText').value,
+        rules,
+        model: $('byokModel').value.trim() || 'gemini-decision-1',
+      });
+      const note = memoryApiKey ? '// BYOK key held in tab memory only (not saved)\n' : '// No API key entered — preview payload only\n';
+      $('payloadPreview').textContent = note + JSON.stringify(payload, null, 2);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderAuditTable(audit) {
+      const body = $('auditBody');
+      body.innerHTML = audit.checks.map((c) => {
+        const cls = c.status === 'PASS' ? 'badge-pass' : c.status === 'WARN' ? 'badge-warn' : 'badge-fail';
+        return `<tr><td><strong>${escapeHtml(c.label)}</strong></td><td><span class="badge ${cls}">${c.status}</span></td><td>${escapeHtml(c.detail)}</td></tr>`;
+      }).join('');
+      $('auditTable').style.display = 'table';
+    }
+
+    async function runAudit() {
+      const est = updateEstimator();
+      const bannedTermsFound = scanBriefBannedTerms($('briefText').value);
+      let codecInfo = { hevcOrDolbyRisk: false, warning: '' };
+      let metrics = { width: 0, height: 0, durationSec: Number($('estDur').value) || 0, fileSizeMb: 0, hasAudio: $('estAudio').value === '1', firstFrameBlack: false, hasLetterboxBars: false };
+
+      if (selectedFile) {
+        $('fileStatus').textContent = `Inspecting ${selectedFile.name} (${(selectedFile.size / (1024 * 1024)).toFixed(2)} MB) locally...`;
+        const headBuf = await selectedFile.slice(0, 2 * 1024 * 1024).arrayBuffer();
+        codecInfo = inspectMp4ContainerBytes(new Uint8Array(headBuf));
+        metrics.fileSizeMb = selectedFile.size / (1024 * 1024);
+
+        const cw = $('codecWarn');
+        if (codecInfo.warning) {
+          cw.style.display = 'block';
+          cw.textContent = codecInfo.warning;
+        } else {
+          cw.style.display = 'none';
+        }
+
+        if (currentObjUrl) URL.revokeObjectURL(currentObjUrl);
+        currentObjUrl = URL.createObjectURL(selectedFile);
+        const video = $('videoEl');
+        $('previewRow').style.display = 'flex';
+
+        await new Promise((resolve) => {
+          const timer = setTimeout(resolve, 2500);
+          video.onloadeddata = () => { clearTimeout(timer); resolve(); };
+          video.onerror = () => { clearTimeout(timer); resolve(); };
+          video.src = currentObjUrl;
+        });
+
+        metrics.width = video.videoWidth || 0;
+        metrics.height = video.videoHeight || 0;
+        metrics.durationSec = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : metrics.durationSec;
+        if (metrics.durationSec > 0) $('estDur').value = Math.round(metrics.durationSec);
+        if (typeof video.mozHasAudio === 'boolean') metrics.hasAudio = video.mozHasAudio;
+        else if (video.audioTracks && video.audioTracks.length >= 0) metrics.hasAudio = video.audioTracks.length > 0;
+
+        if (metrics.width > 0 && metrics.height > 0) {
+          const canvas = $('frameCanvas');
+          canvas.width = 320;
+          canvas.height = Math.max(120, Math.round((metrics.height / metrics.width) * 320));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const frame = analyzeFramePixels(img.data, canvas.width, canvas.height);
+          metrics.firstFrameBlack = frame.isBlackFrame;
+          metrics.hasLetterboxBars = frame.hasLetterboxBars;
+        }
+        $('fileStatus').textContent = `Done: ${selectedFile.name} · ${metrics.width}x${metrics.height} · ${metrics.durationSec.toFixed(1)}s · codec markers: ${codecInfo.codecHints.join(', ') || 'none'}`;
+      } else {
+        $('fileStatus').textContent = 'No video selected — ran brief copy & estimator checks only.';
+      }
+
+      const audit = auditAmazonSbvSpec({ ...metrics, codecRisk: codecInfo.hevcOrDolbyRisk, bannedTermsFound });
+      renderAuditTable(audit);
+      const fname = selectedFile ? selectedFile.name : 'brief-only';
+      lastCsvRows = audit.checks.map((c) => ({
+        file: fname, check: c.label, status: c.status, detail: c.detail,
+        codecRisk: codecInfo.hevcOrDolbyRisk, estTokens: est.totalTokens, estCogsUsd: est.combinedCogsUsd,
+      }));
+      $('exportCsvBtn').disabled = false;
+      updateEstimator();
+    }
+
+    $('videoInput').addEventListener('change', (e) => { selectedFile = e.target.files[0] || null; runAudit(); });
+    const dz = $('dropZone');
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', (e) => { e.preventDefault(); dz.classList.remove('dragover'); if (e.dataTransfer.files[0]) { selectedFile = e.dataTransfer.files[0]; runAudit(); } });
+    $('runAuditBtn').addEventListener('click', runAudit);
+    $('exportCsvBtn').addEventListener('click', () => {
+      const blob = new Blob([exportUgcAuditCsv(lastCsvRows)], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'sbv-ugc-precheck.csv'; a.click();
+    });
+    ['estDur', 'estFps', 'estQ', 'estDetail', 'estAudio'].forEach((id) => $(id).addEventListener('input', updateEstimator));
+    ['briefText', 'byokRules', 'byokModel'].forEach((id) => $(id).addEventListener('input', updatePayloadPreview));
+    updateEstimator(); updatePayloadPreview();
+  </script>
+</body>
+</html>
