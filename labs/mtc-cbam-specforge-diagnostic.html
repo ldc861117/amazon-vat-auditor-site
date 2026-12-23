@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MTC / CBAM / SpecForge Diagnostic Suite</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --ink: #17202a;
+      --muted: #5a6577;
+      --line: #d4dce6;
+      --accent: #0f4c81;
+      --ok: #047857;
+      --warn: #b45309;
+      --bad: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+    main { max-width: 1020px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .disclaimer {
+      background: #fef3c7; border: 1px solid #f59e0b; color: #78350f;
+      padding: 10px 14px; border-radius: 6px; margin: 12px 0 18px; font-size: 0.9rem;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 8px 14px; border: 1px solid var(--line); background: var(--card);
+      color: var(--ink); border-radius: 6px; cursor: pointer; font-weight: 600;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .panel { display: none; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 3px; }
+    input, select, textarea {
+      width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; font: inherit;
+    }
+    textarea { min-height: 110px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.82rem; }
+    button.primary {
+      margin-top: 12px; background: var(--accent); color: #fff; border: 0;
+      border-radius: 6px; padding: 9px 14px; font-weight: 600; cursor: pointer;
+    }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+    .metric { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; }
+    .metric span { display: block; font-size: 0.76rem; color: var(--muted); }
+    .metric strong { font-size: 1.05rem; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .ok { background: #d1fae5; color: var(--ok); }
+    .warn { background: #fef3c7; color: var(--warn); }
+    .bad { background: #fee2e2; color: var(--bad); }
+    pre {
+      background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px;
+      overflow-x: auto; font-size: 0.8rem;
+    }
+    ol, ul { margin: 8px 0 0; padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>MTC / Section 232 / CBAM / SpecForge Diagnostic</h1>
+    <p style="margin:0;color:var(--muted);">EN 10204 3.1/3.2 Chemistry, 2026 Tariff &amp; Carbon Obligation, and AI-Search Readiness</p>
+    <div class="disclaimer"><strong>Disclaimer:</strong> Estimation only — consult a licensed customs broker or welding engineer before filing or fabrication.</div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" data-tab="mtc">MTC Chemistry</button>
+      <button class="tab-btn" type="button" data-tab="cbam">Section 232 + CBAM Estimator</button>
+      <button class="tab-btn" type="button" data-tab="specforge">SpecForge AI-Search Diagnostic</button>
+    </div>
+
+    <section id="tab-mtc" class="panel active">
+      <h2>EN 10204 3.1/3.2 Chemistry Calculator</h2>
+      <div class="grid">
+        <div><label for="c_C">C (%)</label><input id="c_C" type="number" step="0.001" value="0.18"></div>
+        <div><label for="c_Si">Si (%)</label><input id="c_Si" type="number" step="0.001" value="0.35"></div>
+        <div><label for="c_Mn">Mn (%)</label><input id="c_Mn" type="number" step="0.001" value="1.20"></div>
+        <div><label for="c_Cr">Cr (%)</label><input id="c_Cr" type="number" step="0.001" value="0.15"></div>
+        <div><label for="c_Mo">Mo (%)</label><input id="c_Mo" type="number" step="0.001" value="0.05"></div>
+        <div><label for="c_Ni">Ni (%)</label><input id="c_Ni" type="number" step="0.001" value="0.20"></div>
+        <div><label for="c_Cu">Cu (%)</label><input id="c_Cu" type="number" step="0.001" value="0.10"></div>
+        <div><label for="c_V">V (%)</label><input id="c_V" type="number" step="0.001" value="0.02"></div>
+        <div><label for="c_N">N (%)</label><input id="c_N" type="number" step="0.001" value="0.01"></div>
+        <div><label for="c_B">B (%)</label><input id="c_B" type="number" step="0.0001" value="0.000"></div>
+      </div>
+      <button id="runMtcBtn" class="primary" type="button">Evaluate MTC Chemistry</button>
+      <div id="mtcOut" class="metrics" aria-live="polite"></div>
+    </section>
+
+    <section id="tab-cbam" class="panel">
+      <h2>2026 Section 232 &amp; EU CBAM Estimator</h2>
+      <div class="grid">
+        <div>
+          <label for="hsCategory">HS Category</label>
+          <select id="hsCategory">
+            <option value="steel">Steel (25% default)</option>
+            <option value="aluminum">Aluminum (25% default)</option>
+            <option value="iron_steel_products">Iron/Steel Products (25% default)</option>
+            <option value="fasteners">Fasteners (25% default)</option>
+            <option value="copper">Copper (15% default)</option>
+            <option value="general">General (0% default)</option>
+          </select>
+        </div>
+        <div><label for="customsValueUsd">Customs Value (USD)</label><input id="customsValueUsd" type="number" value="50000"></div>
+        <div><label for="weightTonnes">Net Weight (tonnes)</label><input id="weightTonnes" type="number" step="0.1" value="25"></div>
+        <div><label for="embeddedCo2PerTonne">Embedded CO₂ (tCO₂e / t)</label><input id="embeddedCo2PerTonne" type="number" step="0.05" value="1.85"></div>
+        <div><label for="cbamCertPriceEur">CBAM Cert Price (EUR/t)</label><input id="cbamCertPriceEur" type="number" step="1" value="85"></div>
+        <div><label for="section232RatePct">Override 232 Rate (% optional)</label><input id="section232RatePct" type="number" step="0.5" placeholder="auto"></div>
+        <div><label for="eurUsdRate">EUR/USD Rate</label><input id="eurUsdRate" type="number" step="0.01" value="1.08"></div>
+      </div>
+      <button id="runCbamBtn" class="primary" type="button">Calculate Duty &amp; CBAM</button>
+      <div id="cbamOut" class="metrics" aria-live="polite"></div>
+    </section>
+
+    <section id="tab-specforge" class="panel">
+      <h2>SpecForge AI-Search &amp; Procurement Citation Diagnostic</h2>
+      <div class="grid-2">
+        <div>
+          <label for="specHtml">Product Page HTML Snippet</label>
+          <textarea id="specHtml">&lt;a href="/docs/alloy-spec.pdf"&gt;Download Spec Sheet (PDF)&lt;/a&gt;</textarea>
+        </div>
+        <div>
+          <label for="specRobots">robots.txt Content</label>
+          <textarea id="specRobots">User-agent: GPTBot
+Disallow: /
+
+User-agent: PerplexityBot
+Allow: /</textarea>
+        </div>
+      </div>
+      <div class="grid" style="margin-top:8px;">
+        <div><label for="brandName">Brand / Mill Name</label><input id="brandName" type="text" value="Apex Industrial Metals"></div>
+        <div style="display:flex;align-items:center;gap:8px;padding-top:18px;">
+          <input id="hasPdfOnly" type="checkbox" style="width:auto;" checked>
+          <label for="hasPdfOnly" style="margin:0;">Specs locked in PDF datasheet only</label>
+        </div>
+      </div>
+      <button id="runSpecBtn" class="primary" type="button">Run SpecForge Audit</button>
+      <div id="specOut" style="margin-top:14px;" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import {
+      auditSpecForgeGeo,
+      calc2026TariffAndCbam,
+      evaluateWeldabilityAndCorrosion,
+    } from './industrial_geo_core.mjs';
+
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+      });
+    });
+
+    function runMtc() {
+      const chem = {};
+      ['C', 'Si', 'Mn', 'Cr', 'Mo', 'Ni', 'Cu', 'V', 'N', 'B'].forEach((el) => {
+        chem[el] = document.getElementById(`c_${el}`).value;
+      });
+      const r = evaluateWeldabilityAndCorrosion(chem);
+      const wCls = r.weldability === 'excellent' || r.weldability === 'good' ? 'ok' : r.weldability === 'preheat_required' ? 'warn' : 'bad';
+      document.getElementById('mtcOut').innerHTML = `
+        <div class="metric"><span>CEV_IIW</span><strong>${r.cevIiw.toFixed(4)}</strong></div>
+        <div class="metric"><span>Pcm</span><strong>${r.pcm.toFixed(4)}</strong></div>
+        <div class="metric"><span>PREN</span><strong>${r.pren.toFixed(2)}</strong></div>
+        <div class="metric"><span>Weldability</span><span class="badge ${wCls}">${esc(r.weldability)}</span></div>
+        <div class="metric"><span>Pitting Resistance</span><span class="badge ok">${esc(r.pittingResistance)}</span></div>
+      `;
+    }
+
+    function runCbam() {
+      const r = calc2026TariffAndCbam({
+        hsCategory: document.getElementById('hsCategory').value,
+        customsValueUsd: document.getElementById('customsValueUsd').value,
+        weightTonnes: document.getElementById('weightTonnes').value,
+        embeddedCo2PerTonne: document.getElementById('embeddedCo2PerTonne').value,
+        cbamCertPriceEur: document.getElementById('cbamCertPriceEur').value,
+        section232RatePct: document.getElementById('section232RatePct').value,
+        eurUsdRate: document.getElementById('eurUsdRate').value,
+      });
+      document.getElementById('cbamOut').innerHTML = `
+        <div class="metric"><span>232 Rate</span><strong>${r.section232RatePct.toFixed(2)}%</strong></div>
+        <div class="metric"><span>232 Duty (USD)</span><strong>$${r.section232DutyUsd.toFixed(2)}</strong></div>
+        <div class="metric"><span>Total tCO₂e</span><strong>${r.totalEmbeddedCo2Tonnes.toFixed(3)}</strong></div>
+        <div class="metric"><span>CBAM Gross (EUR)</span><strong>€${r.cbamGrossEur.toFixed(2)}</strong></div>
+        <div class="metric"><span>CBAM Gross (USD)</span><strong>$${r.cbamGrossUsd.toFixed(2)}</strong></div>
+        <div class="metric"><span>Landed + Carbon</span><strong>$${r.landedPlusCarbonUsd.toFixed(2)}</strong></div>
+      `;
+    }
+
+    function runSpec() {
+      const r = auditSpecForgeGeo({
+        html: document.getElementById('specHtml').value,
+        robotsTxt: document.getElementById('specRobots').value,
+        hasPdfDatasheetOnly: document.getElementById('hasPdfOnly').checked,
+        brandName: document.getElementById('brandName').value,
+      });
+      const schemaList = Object.entries(r.schemaPresence).map(([k, ok]) => `<li>${esc(k)}: <span class="badge ${ok ? 'ok' : 'bad'}">${ok ? 'present' : 'missing'}</span></li>`).join('');
+      const botList = Object.entries(r.robotsDirectives).map(([k, v]) => `<li>${esc(k)}: <span class="badge ${v === 'blocked' ? 'bad' : v === 'allowed' ? 'ok' : 'warn'}">${esc(v)}</span></li>`).join('');
+      const rubricList = r.procurementRubric.map((q) => `<li>${esc(q)}</li>`).join('');
+      document.getElementById('specOut').innerHTML = `
+        <p>${r.pdfBlackholeWarning ? '<span class="badge bad">PDF-Blackhole Warning</span> Specs appear locked in PDF instead of HTML tables.' : '<span class="badge ok">HTML Spec OK</span> No PDF-blackhole condition detected.'}</p>
+        <div class="grid-2"><div><strong>JSON-LD Schema</strong><ul>${schemaList}</ul></div><div><strong>robots.txt AI Crawlers</strong><ul>${botList}</ul></div></div>
+        <h3 style="margin:12px 0 6px;font-size:0.95rem;">$0 JSON-LD Schema Template</h3>
+        <pre>${esc(r.schemaTemplate)}</pre>
+        <h3 style="margin:12px 0 6px;font-size:0.95rem;">15-Question Buyer Procurement Citation Rubric</h3>
+        <ol>${rubricList}</ol>
+      `;
+    }
+
+    document.getElementById('runMtcBtn').addEventListener('click', runMtc);
+    document.getElementById('runCbamBtn').addEventListener('click', runCbam);
+    document.getElementById('runSpecBtn').addEventListener('click', runSpec);
+    runMtc();
+    runCbam();
+    runSpec();
+  </script>
+</body>
+</html>

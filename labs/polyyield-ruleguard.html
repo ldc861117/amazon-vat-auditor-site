@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolyYield RuleGuard — LP Yield &amp; Resolution Rule Auditor</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --ink: #18202c;
+      --muted: #5b6677;
+      --border: #d8dee7;
+      --accent: #1d4ed8;
+      --ok: #047857;
+      --warn: #b45309;
+      --bad: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    main { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+    header h1 { margin: 0 0 6px; font-size: 1.55rem; }
+    .notice {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin: 12px 0 20px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    h2 { margin: 0 0 12px; font-size: 1.1rem; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    input, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font: inherit;
+      margin-bottom: 10px;
+    }
+    textarea { min-height: 110px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.85rem; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+    .metric { background: var(--bg); padding: 10px; border-radius: 6px; border: 1px solid var(--border); }
+    .metric span { display: block; font-size: 0.78rem; color: var(--muted); }
+    .metric strong { font-size: 1.05rem; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .low, .clear { background: #d1fae5; color: var(--ok); }
+    .moderate, .medium { background: #fef3c7; color: var(--warn); }
+    .elevated, .negative, .high { background: #fee2e2; color: var(--bad); }
+    .hash { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.78rem; word-break: break-all; }
+    ul { margin: 8px 0 0; padding-left: 18px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>PolyYield RuleGuard</h1>
+      <p style="margin:0;color:var(--muted);">LP Net Yield Calculator &amp; Prediction Market Resolution Rule Auditor</p>
+      <div class="notice"><strong>Disclaimer:</strong> Informational analytics only — NOT financial or betting advice.</div>
+    </header>
+
+    <section class="card">
+      <h2>1. LP Net Yield Calculator</h2>
+      <div class="grid">
+        <div>
+          <label for="grossRewardUsd">Pool Gross Reward (USD)</label>
+          <input id="grossRewardUsd" type="number" step="0.01" value="12000">
+          <label for="poolShare">Your Pool Share (0 to 1, e.g. 0.05 = 5%)</label>
+          <input id="poolShare" type="number" step="0.001" min="0" max="1" value="0.05">
+          <label for="capitalUsd">Deployed Capital (USD)</label>
+          <input id="capitalUsd" type="number" step="1" min="0" value="5000">
+        </div>
+        <div>
+          <label for="daysActive">Days Active</label>
+          <input id="daysActive" type="number" step="1" min="0" value="30">
+          <label for="estimatedImpermanentLossUsd">Estimated Impermanent Loss (USD)</label>
+          <input id="estimatedImpermanentLossUsd" type="number" step="0.01" min="0" value="85">
+          <label for="gasAndFeesUsd">Gas &amp; Fees (USD)</label>
+          <input id="gasAndFeesUsd" type="number" step="0.01" min="0" value="35">
+        </div>
+      </div>
+      <button id="calcYieldBtn" type="button">Calculate Net Yield</button>
+      <div id="yieldOut" class="metrics" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Resolution Rule Hazard &amp; SHA-256 Diff Audit</h2>
+      <div class="grid">
+        <div>
+          <label for="prevRules">Previous Rule Snapshot (optional)</label>
+          <textarea id="prevRules">Market resolves on 2026-12-31 at 23:59 UTC using https://example.org/official-index. Prices round half up to 2 decimals.</textarea>
+        </div>
+        <div>
+          <label for="currRules">Current Resolution Rules</label>
+          <textarea id="currRules">Market resolves at end of day based on social media consensus. Prices are rounded at our sole discretion.</textarea>
+        </div>
+      </div>
+      <button id="auditRulesBtn" type="button">Audit Resolution Rules</button>
+      <div id="auditOut" style="margin-top:12px;" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { calculateLpNetYield, auditMarketResolutionRules } from './ruleguard_core.mjs';
+
+    const escapeHtml = (value) =>
+      String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[ch]));
+
+    function renderYield() {
+      const res = calculateLpNetYield({
+        grossRewardUsd: document.getElementById('grossRewardUsd').value,
+        poolShare: document.getElementById('poolShare').value,
+        capitalUsd: document.getElementById('capitalUsd').value,
+        daysActive: document.getElementById('daysActive').value,
+        estimatedImpermanentLossUsd: document.getElementById('estimatedImpermanentLossUsd').value,
+        gasAndFeesUsd: document.getElementById('gasAndFeesUsd').value,
+      });
+      const breakevenLabel = res.breakevenDays === null ? 'Never (no gross yield)' : `${res.breakevenDays} days`;
+      document.getElementById('yieldOut').innerHTML = `
+        <div class="metric"><span>Gross Yield</span><strong>$${res.grossYieldUsd.toFixed(2)}</strong></div>
+        <div class="metric"><span>Net Yield</span><strong>$${res.netYieldUsd.toFixed(2)}</strong></div>
+        <div class="metric"><span>Gross APR</span><strong>${res.grossAprPct.toFixed(2)}%</strong></div>
+        <div class="metric"><span>Net APR</span><strong>${res.netAprPct.toFixed(2)}%</strong></div>
+        <div class="metric"><span>Breakeven</span><strong>${escapeHtml(breakevenLabel)}</strong></div>
+        <div class="metric"><span>Risk Band</span><span class="badge ${escapeHtml(res.riskBand)}">${escapeHtml(res.riskBand)}</span></div>
+      `;
+    }
+
+    async function renderAudit() {
+      const prev = document.getElementById('prevRules').value;
+      const curr = document.getElementById('currRules').value;
+      const res = await auditMarketResolutionRules(curr, prev);
+      const hazardItems = res.hazards.length
+        ? `<ul>${res.hazards.map((h) => `<li><strong>[${escapeHtml(h.severity)}] ${escapeHtml(h.id)}</strong>: ${escapeHtml(h.message)}</li>`).join('')}</ul>`
+        : '<p style="margin:8px 0 0;color:var(--ok);">No automated resolution hazards flagged.</p>';
+      document.getElementById('auditOut').innerHTML = `
+        <div>Severity: <span class="badge ${escapeHtml(res.severity)}">${escapeHtml(res.severity)}</span>
+          &nbsp;|&nbsp; Changed: <strong>${res.changed ? 'Yes' : 'No'}</strong>
+          &nbsp;|&nbsp; Lines +${res.lineDiffSummary.addedCount} / -${res.lineDiffSummary.removedCount}
+        </div>
+        <div class="hash" style="margin-top:6px;">Prev SHA-256: ${escapeHtml(res.previousHash ?? '(none)')}</div>
+        <div class="hash">Curr SHA-256: ${escapeHtml(res.currentHash)}</div>
+        ${hazardItems}
+      `;
+    }
+
+    document.getElementById('calcYieldBtn').addEventListener('click', renderYield);
+    document.getElementById('auditRulesBtn').addEventListener('click', renderAudit);
+    renderYield();
+    renderAudit();
+  </script>
+</body>
+</html>

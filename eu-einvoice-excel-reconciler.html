@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EU E-Invoice Batch Reconciler — XRechnung, Factur-X &amp; Peppol to Excel</title>
+  <meta name="description" content="Zero-upload browser batch reconciler for XRechnung, Factur-X (CII) and UBL/Peppol XML e-invoices. Preserves immutable XML originals for GoBD archiving and exports Excel (.xls) &amp; CSV." />
+  <link rel="canonical" href="https://amazon-vat.metamirror.club/eu-einvoice-excel-reconciler.html" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .drop-zone { border: 2px dashed #94a3b8; border-radius: 12px; padding: 26px; text-align: center; background: #f8fafc; cursor: pointer; margin: 14px 0; }
+    .drop-zone.dragover { border-color: #2563eb; background: #eff6ff; }
+    .rec-wrap { overflow-x: auto; margin-top: 14px; }
+    .rec-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .rec-table th, .rec-table td { border-bottom: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: top; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .badge-pass { background: #ecfdf5; color: #059669; }
+    .badge-fail { background: #fef2f2; color: #b91c1c; }
+    .badge-info { background: #eff6ff; color: #1d4ed8; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 14px; }
+    .kpi-mini { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; }
+    .kpi-mini strong { display: block; font-size: 18px; color: #0f234b; }
+    .kpi-mini span { font-size: 12px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-link"><span class="brand-icon">€</span><span><span class="brand-title">Amazon EU/UK VAT Invoice Auditor</span><span class="brand-sub">EU E-Invoice Batch Reconciler</span></span></a>
+      <nav class="nav-links">
+        <a href="./index.html">Overview</a>
+        <a href="./vat-reclaim-calculator.html">VAT Reclaim Calculator</a>
+        <a href="./missing-vat-tool.html">VAT Request Tool</a>
+        <a href="./eu-einvoice-excel-reconciler.html" class="active">EU E-Invoice Reconciler</a>
+        <a href="./amazon-sbv-ugc-checker.html">SBV/UGC Checker</a>
+        <a href="./refund.html">Refund</a>
+        <a href="mailto:support@metamirror.club" class="support-pill">support@metamirror.club</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="legal-hero">
+    <div class="container">
+      <h1>EU E-Invoice Batch Reconciler (XRechnung / Factur-X / Peppol)</h1>
+      <p>Built for SMBs &amp; freelancers without full accounting suites — parse EN 16931 XML locally into Excel (.xls) &amp; CSV</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="legal-body">
+      <div class="callout-box blue">
+        <strong>GoBD &amp; Archiving Notice:</strong> Original XML files remain untouched for GoBD/EU archiving compliance. This tool reads your files strictly in browser memory, verifies EN 16931 net + tax = gross math, and generates a standardized archive rename manifest alongside reconciliation exports.
+      </div>
+
+      <p style="font-size:14px;color:#475569;">Already using DATEV? DATEV ingests native XML directly — this lightweight reconciler is aimed at SMBs, agencies, and freelancers who need instant spreadsheet visibility and a clean archive index without discarding originals.</p>
+
+      <div id="dropZone" class="drop-zone">
+        <strong>Drop XRechnung, Factur-X (CII) or UBL/Peppol .xml files here</strong>
+        <p style="font-size:13px;color:#64748b;margin-top:4px;">Free browser preview processes up to <strong>5 XML files</strong> per batch. Zero backend upload.</p>
+        <input id="xmlInput" type="file" accept=".xml,text/xml,application/xml" multiple style="margin-top:10px;" />
+      </div>
+
+      <div class="cta-row">
+        <button id="loadSampleBtn" type="button" class="btn btn-primary">Load 2 Sample XMLs (CII + UBL)</button>
+        <button id="exportXlsBtn" type="button" class="btn btn-emerald" disabled>Export Excel (.xls)</button>
+        <button id="exportCsvBtn" type="button" class="btn btn-primary" disabled>Export UTF-8 CSV</button>
+      </div>
+      <div id="limitWarn" class="callout-box amber" style="display:none;"></div>
+      <div id="batchStatus" style="margin-top:8px;font-size:13px;color:#475569;"></div>
+      <div class="kpi-strip" id="kpiStrip" style="display:none;">
+        <div class="kpi-mini"><strong id="kpiFiles">0</strong><span>Invoices Parsed (cap 5 free)</span></div>
+        <div class="kpi-mini"><strong id="kpiValid">0</strong><span>EN 16931 Math PASS</span></div>
+        <div class="kpi-mini"><strong id="kpiMismatch">0</strong><span>Math / Format Warnings</span></div>
+        <div class="kpi-mini"><strong id="kpiGross">0.00</strong><span>Combined Gross Total</span></div>
+      </div>
+
+      <h2 id="recHeading" style="display:none;">1. Reconciliation Summary</h2>
+      <div class="rec-wrap" id="recWrap" style="display:none;">
+        <table class="rec-table">
+          <thead><tr><th>Invoice</th><th>Format</th><th>Date</th><th>Seller (VAT ID)</th><th>Net</th><th>Tax</th><th>Gross</th><th>EN 16931</th></tr></thead>
+          <tbody id="recBody"></tbody>
+        </table>
+      </div>
+
+      <h2 id="manHeading" style="display:none;">2. GoBD-Clean Rename Manifest (Originals Untouched)</h2>
+      <div class="rec-wrap" id="manWrap" style="display:none;">
+        <table class="rec-table">
+          <thead><tr><th>Original File</th><th>Integrity Hash</th><th>Standardized Archive Name</th><th>Status</th></tr></thead>
+          <tbody id="manBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top:24px;border-color:#2563eb;">
+        <span class="card-tag">Batch Unlock &amp; Unlimited Local Processing</span>
+        <h3>Processing More Than 5 XML Invoices a Month?</h3>
+        <p>Free preview supports up to <strong>5 XML files</strong> per run. Request the full unlimited offline batch edition (multi-hundred XML reconciliation, GoBD rename manifest script, and priority format support for XRechnung / Factur-X / Peppol).</p>
+        <p style="font-size:13px;color:#475569;"><strong>14-Day Refund Policy:</strong> Backed by our unconditional <a href="./refund.html">14-day refund policy</a>. Original XML files remain untouched for GoBD/EU archiving compliance.</p>
+        <div class="cta-row" style="margin-top:12px;">
+          <a href="mailto:support@metamirror.club?subject=EU%20E-Invoice%20Batch%20Reconciler%20Unlock" class="btn btn-primary">Request Batch Unlock →</a>
+          <a href="./index.html" class="btn btn-emerald">Explore Amazon VAT Auditor</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-bar">
+        Original XML files remain untouched for GoBD/EU archiving compliance. This tool runs 100% locally in your browser and provides spreadsheet reconciliation only — not legal or tax advice. Support &amp; refunds: <a href="mailto:support@metamirror.club">support@metamirror.club</a> · <a href="./refund.html">14-Day Refund Policy</a> · <a href="./privacy.html">Privacy</a>.
+      </div>
+    </div>
+  </footer>
+  <script type="module">
+    import {
+      FREE_PREVIEW_LIMIT,
+      parseEuInvoiceXml,
+      buildGobdRenameManifest,
+      exportReconciliationCsv,
+      exportReconciliationXls,
+    } from './eu_einvoice_core.mjs';
+
+    const $ = (id) => document.getElementById(id);
+    let currentParsed = [];
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function fmtNum(v, cur) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return '-';
+      return `${Number(v).toFixed(2)}${cur ? ' ' + cur : ''}`;
+    }
+
+    function render(invoices, skippedCount = 0) {
+      currentParsed = invoices;
+      const manifest = buildGobdRenameManifest(invoices);
+      const validCount = invoices.filter((i) => i.en16931Valid).length;
+      const warnCount = invoices.filter((i) => !i.en16931Valid || (i.warnings && i.warnings.length > 0)).length;
+      const grossSum = invoices.reduce((acc, i) => acc + (Number(i.grossTotal) || 0), 0);
+      const curSet = new Set(invoices.map((i) => i.currency).filter(Boolean));
+      const curLabel = curSet.size === 1 ? Array.from(curSet)[0] : '';
+
+      const lw = $('limitWarn');
+      if (skippedCount > 0) {
+        lw.style.display = 'block';
+        lw.textContent = `Free preview cap applied: parsed the first ${FREE_PREVIEW_LIMIT} XML files and skipped ${skippedCount} additional file(s). Request Batch Unlock below for unlimited local runs.`;
+      } else {
+        lw.style.display = 'none';
+      }
+
+      $('kpiFiles').textContent = String(invoices.length);
+      $('kpiValid').textContent = String(validCount);
+      $('kpiMismatch').textContent = String(warnCount);
+      $('kpiGross').textContent = fmtNum(grossSum, curLabel);
+      $('kpiStrip').style.display = invoices.length ? 'grid' : 'none';
+      $('recHeading').style.display = invoices.length ? 'block' : 'none';
+      $('recWrap').style.display = invoices.length ? 'block' : 'none';
+      $('manHeading').style.display = invoices.length ? 'block' : 'none';
+      $('manWrap').style.display = invoices.length ? 'block' : 'none';
+      $('exportXlsBtn').disabled = invoices.length === 0;
+      $('exportCsvBtn').disabled = invoices.length === 0;
+
+      $('recBody').innerHTML = invoices.map((inv) => {
+        const badge = inv.en16931Valid ? '<span class="badge badge-pass">PASS</span>' : '<span class="badge badge-fail">CHECK</span>';
+        const warnText = (inv.warnings || []).length ? `<div style="font-size:12px;color:#b91c1c;margin-top:2px;">${esc(inv.warnings.join(' | '))}</div>` : '';
+        return `<tr><td><strong>${esc(inv.invoiceNumber || inv.fileName)}</strong>${warnText}</td><td><span class="badge badge-info">${esc(inv.format)}</span></td><td>${esc(inv.issueDate || '-')}</td><td>${esc(inv.sellerName || '-')}<br /><small style="color:#64748b;">${esc(inv.sellerVatId || '')}</small></td><td>${esc(fmtNum(inv.netTotal, inv.currency))}</td><td>${esc(fmtNum(inv.taxTotal, inv.currency))}</td><td><strong>${esc(fmtNum(inv.grossTotal, inv.currency))}</strong></td><td>${badge}</td></tr>`;
+      }).join('');
+
+      $('manBody').innerHTML = manifest.map((m) => `<tr><td>${esc(m.originalFileName)}</td><td><code>${esc(m.originalHash)}</code></td><td><code>${esc(m.archiveFileName)}</code></td><td><span class="badge badge-pass">Original Kept</span></td></tr>`).join('');
+      $('batchStatus').textContent = invoices.length ? `Parsed ${invoices.length} XML file(s) locally. Original files were never modified or uploaded.` : '';
+    }
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList || []).filter((f) => f && /\.xml$/i.test(f.name) || /xml/i.test(f.type || ''));
+      if (!files.length) {
+        $('batchStatus').textContent = 'Please select one or more .xml e-invoice files.';
+        return;
+      }
+      const allowed = files.slice(0, FREE_PREVIEW_LIMIT);
+      const skipped = Math.max(0, files.length - FREE_PREVIEW_LIMIT);
+      const parsed = [];
+      for (const f of allowed) {
+        const text = await f.text();
+        parsed.push(parseEuInvoiceXml(text, f.name));
+      }
+      render(parsed, skipped);
+    }
+
+    function downloadBlob(content, mime, filename) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    const SAMPLE_CII = `<?xml version="1.0" encoding="UTF-8"?>
+<rsm:CrossIndustryInvoice xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100" xmlns:ram="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100" xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100">
+  <rsm:ExchangedDocument><ram:ID>RE-2026-104</ram:ID><ram:IssueDateTime><udt:DateTimeString format="102">20261115</udt:DateTimeString></ram:IssueDateTime></rsm:ExchangedDocument>
+  <rsm:SupplyChainTradeTransaction>
+    <ram:IncludedSupplyChainTradeLineItem><ram:AssociatedDocumentLineDocument><ram:LineID>1</ram:LineID></ram:AssociatedDocumentLineDocument></ram:IncludedSupplyChainTradeLineItem>
+    <ram:ApplicableHeaderTradeAgreement>
+      <ram:SellerTradeParty><ram:Name>Nordic Parts GmbH</ram:Name><ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">DE123456789</ram:ID></ram:SpecifiedTaxRegistration></ram:SellerTradeParty>
+      <ram:BuyerTradeParty><ram:Name>Studio Example UG</ram:Name><ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">DE987654321</ram:ID></ram:SpecifiedTaxRegistration></ram:BuyerTradeParty>
+    </ram:ApplicableHeaderTradeAgreement>
+    <ram:ApplicableHeaderTradeSettlement>
+      <ram:InvoiceCurrencyCode>EUR</ram:InvoiceCurrencyCode>
+      <ram:ApplicableTradeTax><ram:CalculatedAmount>19.00</ram:CalculatedAmount><ram:BasisAmount>100.00</ram:BasisAmount><ram:RateApplicablePercent>19.00</ram:RateApplicablePercent></ram:ApplicableTradeTax>
+      <ram:SpecifiedTradePaymentTerms><ram:DueDateDateTime><udt:DateTimeString format="102">20261215</udt:DateTimeString></ram:DueDateDateTime></ram:SpecifiedTradePaymentTerms>
+      <ram:SpecifiedTradeSettlementHeaderMonetarySummation><ram:LineTotalAmount>100.00</ram:LineTotalAmount><ram:TaxBasisTotalAmount>100.00</ram:TaxBasisTotalAmount><ram:TaxTotalAmount currencyID="EUR">19.00</ram:TaxTotalAmount><ram:GrandTotalAmount>119.00</ram:GrandTotalAmount></ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+    </ram:ApplicableHeaderTradeSettlement>
+  </rsm:SupplyChainTradeTransaction>
+</rsm:CrossIndustryInvoice>`;
+
+    const SAMPLE_UBL = `<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:ID>INV-2026-88</cbc:ID><cbc:IssueDate>2026-11-20</cbc:IssueDate><cbc:DueDate>2026-12-20</cbc:DueDate><cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cac:AccountingSupplierParty><cac:Party><cac:PartyTaxScheme><cbc:CompanyID>FR12345678901</cbc:CompanyID></cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>Atelier Lumiere SAS</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty><cac:Party><cac:PartyTaxScheme><cbc:CompanyID>DE987654321</cbc:CompanyID></cac:PartyTaxScheme><cac:PartyLegalEntity><cbc:RegistrationName>Studio Example UG</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party></cac:AccountingCustomerParty>
+  <cac:TaxTotal><cbc:TaxAmount currencyID="EUR">40.00</cbc:TaxAmount><cac:TaxSubtotal><cbc:TaxableAmount currencyID="EUR">200.00</cbc:TaxableAmount><cbc:TaxAmount currencyID="EUR">40.00</cbc:TaxAmount><cac:TaxCategory><cbc:Percent>20.00</cbc:Percent></cac:TaxCategory></cac:TaxSubtotal></cac:TaxTotal>
+  <cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID="EUR">200.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID="EUR">200.00</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID="EUR">240.00</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID="EUR">240.00</cbc:PayableAmount></cac:LegalMonetaryTotal>
+  <cac:InvoiceLine><cbc:ID>1</cbc:ID></cac:InvoiceLine>
+</Invoice>`;
+
+    $('xmlInput').addEventListener('change', (e) => handleFiles(e.target.files));
+    const dz = $('dropZone');
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', (e) => { e.preventDefault(); dz.classList.remove('dragover'); handleFiles(e.dataTransfer.files); });
+    $('loadSampleBtn').addEventListener('click', () => {
+      render([parseEuInvoiceXml(SAMPLE_CII, 'sample-xrechnung-cii.xml'), parseEuInvoiceXml(SAMPLE_UBL, 'sample-peppol-ubl.xml')], 0);
+    });
+    $('exportXlsBtn').addEventListener('click', () => {
+      downloadBlob(exportReconciliationXls(currentParsed), 'application/vnd.ms-excel;charset=utf-8', 'eu-einvoice-reconciliation.xls');
+    });
+    $('exportCsvBtn').addEventListener('click', () => {
+      downloadBlob(exportReconciliationCsv(currentParsed), 'text/csv;charset=utf-8', 'eu-einvoice-reconciliation.csv');
+    });
+  </script>
+</body>
+</html>
