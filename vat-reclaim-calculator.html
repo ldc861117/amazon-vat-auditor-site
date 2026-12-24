@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://amazon-vat.metamirror.club/vat-reclaim-calculator.html" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Amazon EU/UK Missing VAT Exposure & Reclaim Calculator","url":"https://amazon-vat.metamirror.club/vat-reclaim-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much input VAT is lost when an Amazon 3rd-party seller only provides an Order Summary?","acceptedAnswer":{"@type":"Answer","text":"Because EU and UK tax authorities (§ 14 UStG, HMRC Notice 700 §16, CGI art. 289) reject Order Summaries without a valid seller VAT number and tax breakdown, 100% of the embedded VAT (e.g. 19/119 in Germany or 20/120 in the UK and France) becomes non-deductible until you obtain the official VAT Invoice PDF."}},{"@type":"Question","name":"Does this calculator upload my Amazon spend or order numbers to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Both the Quick Exposure Estimator and the Order Line Self-Check run 100% locally in your browser via inline JavaScript, including UTF-8 BOM CSV export."}},{"@type":"Question","name":"How can I automate finding missing VAT PDFs across hundreds of Amazon EU/UK orders?","acceptedAnswer":{"@type":"Answer","text":"Install the Amazon EU/UK VAT Invoice Auditor Chrome extension to scan all 10 EU/UK Amazon stores locally, separate VAT Invoice PDFs from Order Summaries, and export a 4-sheet Excel workbook plus PDF ZIP."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why can missing 3rd-party seller VAT PDFs create input VAT exposure?","acceptedAnswer":{"@type":"Answer","text":"Printable Order Summaries generally omit the seller's VAT registration number and statutory invoice breakdown expected under § 14 UStG, HMRC VAT Notice 700, or CGI art. 289. Because simplified-invoice thresholds or alternative-evidence rules vary by jurisdiction, always confirm actual deductibility with a qualified chartered accountant, Steuerberater, or expert-comptable."}},{"@type":"Question","name":"Does this calculator upload my Amazon spend or order numbers to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Both the Quick Exposure Estimator and the Order Line Self-Check run 100% locally in your browser via inline JavaScript, including UTF-8 BOM CSV export."}},{"@type":"Question","name":"How can I automate finding missing VAT PDFs across Amazon EU/UK orders?","acceptedAnswer":{"@type":"Answer","text":"Install the Amazon EU/UK VAT Invoice Auditor Chrome extension to scan all 10 EU/UK Amazon stores locally, separate VAT Invoice PDFs from Order Summaries, and export a 4-sheet Excel workbook plus PDF ZIP."}}]}</script>
   <style>
     .mode-tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
     .mode-tab { padding:9px 16px; border-radius:9px; border:1px solid #cbd5e1; background:#fff; font-weight:700; font-size:14px; cursor:pointer; color:var(--slate-700); }
@@ -72,8 +72,11 @@
   </section>
   <main class="container">
     <article class="legal-body">
+      <div class="callout-box amber">
+        <strong>Independent Tool &amp; Arithmetic Preview Disclaimer:</strong> This calculator is an independent third-party bookkeeping helper not affiliated with or endorsed by Amazon.com, Inc., Amazon EU S.à r.l., HMRC, DATEV eG, Xero, or Intuit QuickBooks. All figures below are <strong>indicative arithmetic previews only</strong> — not official tax assessments or tax, accounting, or legal advice. Always confirm input VAT deductibility and simplified-invoice exceptions with a qualified <strong>chartered accountant</strong>, <strong>Steuerberater</strong>, or <strong>expert-comptable</strong>.
+      </div>
       <div class="callout-box blue">
-        <strong>Why calculate missing VAT exposure?</strong> Under <strong>§ 14 UStG (DE)</strong>, <strong>HMRC Notice 700 §16 (UK)</strong>, and <strong>CGI art. 289 (FR)</strong>, an Amazon <em>Order Summary / Bestellübersicht</em> cannot be used to reclaim input VAT. Estimate your annual exposure below or paste order lines to audit individual orders.
+        <strong>Why review missing VAT invoice exposure?</strong> Across EU and UK jurisdictions (such as <strong>§ 14 UStG</strong>, <strong>HMRC VAT Notice 700</strong>, and <strong>CGI art. 289</strong>), a printable <em>Order Summary / Bestellübersicht</em> generally lacks full statutory VAT invoice details. Use the arithmetic preview below to prioritize chasing missing 3rd-party seller PDFs before handing records to your tax advisor.
       </div>
 
       <div class="mode-tabs" role="tablist" aria-label="Calculator Modes">
@@ -115,19 +118,19 @@
 
           <div class="kpi-grid-4" aria-live="polite">
             <div class="kpi-box amber">
-              <div class="kpi-label">Monthly Lost Input VAT</div>
+              <div class="kpi-label">Est. Monthly VAT Exposure (Preview)</div>
               <div class="kpi-val" id="mLostVat">€0</div>
-              <div class="kpi-sub">Vorsteuerverlust / TVA perdue / Unclaimed</div>
+              <div class="kpi-sub">Arithmetic preview · confirm with tax advisor</div>
             </div>
             <div class="kpi-box amber">
-              <div class="kpi-label">Quarterly Lost Input VAT</div>
+              <div class="kpi-label">Est. Quarterly VAT Exposure (Preview)</div>
               <div class="kpi-val" id="qLostVat">€0</div>
-              <div class="kpi-sub">At-risk per quarterly VAT return</div>
+              <div class="kpi-sub">Indicative 3-month missing-PDF exposure</div>
             </div>
             <div class="kpi-box emerald">
-              <div class="kpi-label">Annual Lost Input VAT</div>
+              <div class="kpi-label">Est. Annual VAT Exposure (Preview)</div>
               <div class="kpi-val" id="yLostVat">€0</div>
-              <div class="kpi-sub">Recoverable by chasing missing 3P PDFs</div>
+              <div class="kpi-sub">Subject to valid invoice &amp; advisor review</div>
             </div>
             <div class="kpi-box blue">
               <div class="kpi-label">ROI vs. $19.99 Lifetime Pro</div>
@@ -206,8 +209,8 @@
 
       <h2>Frequently Asked Questions</h2>
       <ul>
-        <li><strong>Why does an Order Summary / Bestellübersicht trigger VAT loss?</strong> Under § 14 UStG (DE), HMRC Notice 700 §16 (UK), and CGI art. 289 (FR), tax auditors disallow input VAT claims supported only by an Order Summary because it omits the seller's VAT registration number and statutory invoice breakdown.</li>
-        <li><strong>Which VAT rates are used in Mode 2 order-line audits?</strong> Mode 2 uses the marketplace VAT rate selected in Mode 1 (or defaults EUR to 19%, GBP to 20%, PLN to 23%, SEK to 25% when currencies are mixed) via the exact VAT-inclusive formula <code>Gross × Rate / (1 + Rate)</code>.</li>
+        <li><strong>Why can an Order Summary / Bestellübersicht require follow-up before VAT filing?</strong> Printable Order Summaries typically omit the seller's VAT registration number and statutory tax breakdown expected under § 14 UStG (DE), HMRC VAT Notice 700 (UK), or CGI art. 289 (FR). Because simplified-invoice thresholds and alternative-evidence discretion vary by jurisdiction, always confirm actual deductibility with a qualified chartered accountant, <em>Steuerberater</em>, or <em>expert-comptable</em>.</li>
+        <li><strong>Which VAT rates are used in Mode 2 order-line audits?</strong> Mode 2 uses the marketplace VAT rate selected in Mode 1 (or defaults EUR to 19%, GBP to 20%, PLN to 23%, SEK to 25% when currencies are mixed) via the VAT-inclusive arithmetic preview formula <code>Gross × Rate / (1 + Rate)</code>.</li>
       </ul>
     </article>
   </main>
@@ -216,7 +219,7 @@
     <div class="container">
       <div class="disclaimer-bar" style="padding-top: 0;">
         <p><a href="./index.html" style="color: #93c5fd;">Overview</a> · <a href="./missing-vat-tool.html" style="color: #93c5fd;">Free VAT Request Tool</a> · <a href="./amazon-ust-rechnung-datev.html" style="color: #93c5fd;">DE § 14 UStG</a> · <a href="./amazon-facture-tva-manquante.html" style="color: #93c5fd;">FR TVA</a> · <a href="./amazon-uk-hmrc-vat-invoice-xero.html" style="color: #93c5fd;">UK HMRC</a> · <a href="./privacy.html" style="color: #93c5fd;">Privacy</a> · Support: <a href="mailto:support@metamirror.club" style="color: #6ee7b7;">support@metamirror.club</a></p>
-        <p style="margin-top: 8px;">Independent accounting utility not affiliated with Amazon.com, Inc. or Amazon EU S.a.r.L. © 2026 MetaMirror Tools.</p>
+        <p style="margin-top: 8px;"><strong>Independent Non-Affiliation &amp; Tax Disclaimer:</strong> Not affiliated with, endorsed by, or sponsored by Amazon.com, Inc., Amazon EU S.à r.l., HMRC, DATEV eG, Xero, Intuit QuickBooks, FreeAgent, or Sage. Outputs are arithmetic previews only and do not constitute tax, accounting, or legal advice — confirm VAT recovery eligibility with a qualified chartered accountant or <em>Steuerberater</em>. © 2026 MetaMirror Tools.</p>
       </div>
     </div>
   </footer>
@@ -363,13 +366,13 @@
         document.getElementById("m2ReclaimVal").textContent = fmtMap(reclaimByCurr, selected.sym);
         document.getElementById("m2ReclaimSub").textContent = okCount + " compliant order(s) with VAT PDF";
         document.getElementById("m2RiskVal").textContent = fmtMap(riskByCurr, selected.sym);
-        document.getElementById("m2RiskSub").textContent = riskCount + " non-deductible Order Summary row(s)";
+        document.getElementById("m2RiskSub").textContent = riskCount + " Order Summary / missing-PDF row(s) to verify";
         document.getElementById("m2RateVal").textContent = totalGross > 0 ? Math.round((validGross / totalGross) * 100) + "%" : "0%";
 
         document.getElementById("auditTableBody").innerHTML = rows.map(function (r) {
           const action = r.isValidPdf
-            ? '<span class="badge badge-ok">Deductible VAT PDF</span>'
-            : '<span class="badge badge-warn">Non-Deductible (§ 14 UStG / HMRC / CGI)</span> <a href="./missing-vat-tool.html?orderID=' + encodeURIComponent(r.orderId) + '" style="font-size:12px;font-weight:700;margin-left:6px;">Request VAT PDF ↗</a>';
+            ? '<span class="badge badge-ok">VAT PDF Detected</span>'
+            : '<span class="badge badge-warn">Check VAT PDF (Advisor Review)</span> <a href="./missing-vat-tool.html?orderID=' + encodeURIComponent(r.orderId) + '" style="font-size:12px;font-weight:700;margin-left:6px;">Request VAT PDF ↗</a>';
           return "<tr><td><code>" + esc(r.orderId) + "</code></td><td>" + fmtMoney(r.gross, r.sym) + " (" + esc(r.curr) + ")</td><td>" + esc(r.seller) + "</td><td>" + esc(r.docStatus) + "</td><td><strong>" + fmtMoney(r.estVat, r.sym) + "</strong></td><td>" + action + "</td></tr>";
         }).join("") || '<tr><td colspan="6" style="text-align:center;color:#64748b;">Paste order lines above or click Load Sample EU/UK Orders.</td></tr>';
         return rows;
