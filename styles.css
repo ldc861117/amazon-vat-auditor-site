@@ -73,7 +73,7 @@ a:hover {
   min-height: 70px;
   gap: 16px;
   flex-wrap: wrap;
-  padding: 10px 0;
+  padding: 10px 24px;
 }
 
 .brand-link {
@@ -243,6 +243,15 @@ a:hover {
   background: var(--blue-700);
 }
 
+.btn-navy {
+  background: var(--navy-900);
+  color: var(--white);
+}
+
+.btn-navy:hover {
+  background: var(--navy-800);
+}
+
 .hero-kpis {
   margin-top: 40px;
   display: grid;
@@ -271,6 +280,7 @@ a:hover {
 
 .section {
   padding: 64px 0;
+  scroll-margin-top: 148px;
 }
 
 .section-alt {
@@ -373,8 +383,8 @@ a:hover {
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 26px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
   align-items: stretch;
 }
 
@@ -382,11 +392,20 @@ a:hover {
   background: var(--white);
   border: 1.5px solid var(--slate-200);
   border-radius: var(--radius-lg);
-  padding: 32px;
+  padding: 28px 24px;
   box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-width: 0;
+}
+
+.price-card .btn {
+  width: 100%;
+  text-align: center;
+  padding: 13px 16px;
+  font-size: 14.5px;
+  white-space: nowrap;
 }
 
 .price-card.featured {
@@ -394,29 +413,54 @@ a:hover {
   position: relative;
 }
 
+.price-card.pilot {
+  border: 2px solid var(--amber-600);
+  position: relative;
+}
+
 .popular-ribbon {
   position: absolute;
   top: -13px;
-  right: 24px;
+  right: 20px;
   background: var(--blue-600);
   color: var(--white);
   font-size: 12px;
   font-weight: 800;
   padding: 4px 12px;
   border-radius: 999px;
+  white-space: nowrap;
+}
+
+.popular-ribbon.pilot-ribbon {
+  background: var(--navy-900);
 }
 
 .price-amount {
-  font-size: 38px;
+  font-size: 36px;
   font-weight: 800;
   color: var(--slate-900);
   margin: 12px 0 4px;
+  line-height: 1.15;
 }
 
 .price-amount small {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--slate-500);
+}
+
+.price-alt-tier {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--slate-600);
+  margin: 4px 0 0;
+}
+
+.price-card-note {
+  font-size: 13px;
+  color: var(--slate-600);
+  margin-top: 20px;
+  line-height: 1.55;
 }
 
 .feature-list {
@@ -550,11 +594,32 @@ a:hover {
   line-height: 1.6;
 }
 
+@media (max-width: 960px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 768px) {
+  .site-header {
+    position: static;
+  }
+  .nav-inner {
+    padding: 12px 20px;
+  }
   .footer-grid {
     grid-template-columns: 1fr;
   }
   .legal-body {
     padding: 24px 18px;
+  }
+  .price-card {
+    padding: 26px 20px;
+  }
+  .price-card .btn {
+    white-space: normal;
+  }
+  .price-amount {
+    font-size: 32px;
   }
 }
