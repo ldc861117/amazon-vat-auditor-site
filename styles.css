@@ -774,11 +774,62 @@ a:hover {
   .price-amount {
     font-size: 32px;
   }
-  .compare-table {
-    font-size: 13.5px;
+  .compare-table-wrap {
+    overflow-x: visible;
   }
+  .compare-table,
+  .compare-table tbody,
+  .compare-table tr,
   .compare-table th,
   .compare-table td {
-    padding: 12px 14px;
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .compare-table thead {
+    display: none;
+  }
+  .compare-table tbody tr {
+    padding: 14px 16px;
+    border-bottom: 1.5px solid var(--slate-200);
+  }
+  .compare-table tbody tr:last-child {
+    border-bottom: none;
+  }
+  .compare-table tbody th {
+    width: 100%;
+    padding: 0 0 8px;
+    border-bottom: none;
+    font-size: 14px;
+    color: var(--slate-900);
+  }
+  .compare-table tbody td {
+    width: 100%;
+    padding: 4px 0 8px;
+    border-bottom: none;
+    font-size: 13.5px;
+  }
+  .compare-table tbody td:not(.compare-col-ours)::before {
+    content: 'Legacy Extensions: ';
+    font-weight: 700;
+    color: var(--slate-700);
+  }
+  .compare-table tbody td.compare-col-ours {
+    width: 100%;
+    background: rgba(236, 253, 245, 0.65);
+    border-left: 3px solid var(--emerald-600);
+    border-bottom: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+  }
+  .compare-table tbody td.compare-col-ours::before {
+    content: 'Amazon EU/UK VAT Auditor (v1.1.2)';
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--emerald-600);
+    margin-bottom: 2px;
   }
 }
