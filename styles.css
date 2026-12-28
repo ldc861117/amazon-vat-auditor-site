@@ -381,6 +381,100 @@ a:hover {
   margin-bottom: 0;
 }
 
+#compare {
+  border-top: 1px solid var(--slate-200);
+}
+
+.compare-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.compare-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14.5px;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--slate-200);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.compare-table thead th {
+  background: var(--slate-50);
+  color: var(--slate-700);
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1.5px solid var(--slate-200);
+}
+
+.compare-table thead th.compare-col-ours {
+  background: var(--emerald-50);
+  color: var(--emerald-600);
+  border-left: 1px solid #d1fae5;
+}
+
+.compare-table tbody th {
+  width: 24%;
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+.compare-table tbody td {
+  width: 34%;
+  color: var(--slate-600);
+}
+
+.compare-table tbody td.compare-col-ours {
+  width: 42%;
+  color: var(--slate-900);
+  background: rgba(236, 253, 245, 0.45);
+  border-left: 1px solid #d1fae5;
+}
+
+.compare-table tbody tr:last-child th,
+.compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-table code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--slate-100);
+  color: var(--slate-900);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.compare-table td.compare-col-ours code {
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.compare-note {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--slate-600);
+}
+
+.compare-note a {
+  font-weight: 700;
+  color: var(--blue-600);
+}
+
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -679,5 +773,12 @@ a:hover {
   }
   .price-amount {
     font-size: 32px;
+  }
+  .compare-table {
+    font-size: 13.5px;
+  }
+  .compare-table th,
+  .compare-table td {
+    padding: 12px 14px;
   }
 }
