@@ -18,8 +18,8 @@
   --slate-100: #f1f5f9;
   --slate-50: #f8fafc;
   --white: #ffffff;
-  --radius-lg: 16px;
-  --radius-md: 12px;
+  --radius-lg: 8px;
+  --radius-md: 8px;
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
   --shadow-md: 0 10px 28px rgba(15, 35, 75, 0.08);
 }
@@ -61,8 +61,7 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
+  background: #ffffff;
   border-bottom: 1px solid var(--slate-200);
 }
 
@@ -87,15 +86,15 @@ a:hover {
 .brand-icon {
   width: 38px;
   height: 38px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--navy-900), var(--blue-600));
+  border-radius: 8px;
+  background: var(--navy-900);
   color: var(--white);
   font-weight: 800;
   font-size: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.22);
+  box-shadow: none;
   flex-shrink: 0;
 }
 
@@ -122,6 +121,8 @@ a:hover {
 }
 
 .nav-links a {
+  display: inline-flex;
+  align-items: center;
   font-size: 14px;
   font-weight: 600;
   color: var(--slate-700);
@@ -147,7 +148,7 @@ a:hover {
 }
 
 .hero {
-  background: linear-gradient(160deg, var(--navy-950) 0%, var(--navy-900) 58%, #163772 100%);
+  background: var(--navy-950);
   color: var(--white);
   padding: 76px 0 68px;
   border-bottom: 4px solid var(--emerald-500);
@@ -201,8 +202,9 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 44px;
   padding: 13px 24px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-weight: 700;
   font-size: 15px;
   text-decoration: none !important;
@@ -252,6 +254,82 @@ a:hover {
   background: var(--navy-800);
 }
 
+.hero-more-tools {
+  margin-top: 16px;
+  max-width: 780px;
+}
+
+.hero-more-tools summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.hero-more-tools summary::-webkit-details-marker {
+  display: none;
+}
+
+.hero-more-tools summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-right: 2px solid #94a3b8;
+  border-bottom: 2px solid #94a3b8;
+  transform: rotate(-45deg);
+  transition: transform 0.16s ease;
+}
+
+.hero-more-tools[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.hero-more-tools summary:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(148, 163, 184, 0.5);
+  color: var(--white);
+}
+
+.hero-more-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.hero-more-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.hero-more-links a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(148, 163, 184, 0.5);
+  color: var(--white);
+  text-decoration: none;
+}
+
 .hero-kpis {
   margin-top: 40px;
   display: grid;
@@ -280,7 +358,7 @@ a:hover {
 
 .section {
   padding: 64px 0;
-  scroll-margin-top: 148px;
+  scroll-margin-top: 248px;
 }
 
 .section-alt {
@@ -318,7 +396,7 @@ a:hover {
 
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -332,8 +410,8 @@ a:hover {
   background: var(--white);
   border: 1px solid var(--slate-200);
   border-radius: var(--radius-lg);
-  padding: 26px;
-  box-shadow: var(--shadow-sm);
+  padding: 24px;
+  box-shadow: none;
 }
 
 .section-alt .card {
@@ -393,7 +471,7 @@ a:hover {
   background: var(--white);
   border: 1px solid var(--slate-200);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 }
 
 .compare-table {
@@ -484,10 +562,10 @@ a:hover {
 
 .price-card {
   background: var(--white);
-  border: 1.5px solid var(--slate-200);
+  border: 1px solid var(--slate-200);
   border-radius: var(--radius-lg);
-  padding: 28px 24px;
-  box-shadow: var(--shadow-md);
+  padding: 24px;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -602,7 +680,7 @@ a:hover {
   border-radius: var(--radius-lg);
   padding: 36px;
   margin: 36px 0 64px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 }
 
 .legal-body h2 {
@@ -710,6 +788,10 @@ a:hover {
   overflow-wrap: break-word;
 }
 
+summary {
+  min-height: 44px;
+}
+
 .faq-item summary {
   list-style: none;
   cursor: pointer;
@@ -717,6 +799,7 @@ a:hover {
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
+  min-height: 44px;
   padding: 16px 20px;
   font-size: 15.5px;
   font-weight: 700;
@@ -807,6 +890,7 @@ a:hover {
     flex-shrink: 0;
     font-size: 13px;
     padding: 4px 2px;
+    min-height: 44px;
   }
   .hero {
     padding: 28px 0 36px;
@@ -833,6 +917,9 @@ a:hover {
     padding: 10px 16px;
     font-size: 13.5px;
   }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
   .footer-grid {
     grid-template-columns: 1fr;
   }
@@ -840,7 +927,7 @@ a:hover {
     padding: 24px 18px;
   }
   .price-card {
-    padding: 26px 20px;
+    padding: 24px;
   }
   .price-card .btn {
     white-space: normal;
