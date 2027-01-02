@@ -555,7 +555,7 @@ a:hover {
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
   align-items: stretch;
 }
@@ -585,11 +585,6 @@ a:hover {
   position: relative;
 }
 
-.price-card.pilot {
-  border: 2px solid var(--amber-600);
-  position: relative;
-}
-
 .popular-ribbon {
   position: absolute;
   top: -13px;
@@ -601,10 +596,6 @@ a:hover {
   padding: 4px 12px;
   border-radius: 999px;
   white-space: nowrap;
-}
-
-.popular-ribbon.pilot-ribbon {
-  background: var(--navy-900);
 }
 
 .price-amount {
