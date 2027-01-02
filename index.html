@@ -14,7 +14,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Amazon EU/UK VAT Invoice Auditor & PDF ZIP","operatingSystem":"Chrome, Edge, Windows, macOS","applicationCategory":"BusinessApplication","url":"https://amazon-vat.metamirror.club/","installUrl":"https://chromewebstore.google.com/detail/ligpmhcimochonjakjcbgohdoojckjgg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"We already use A2X or Link My Books for Xero/QuickBooks — why do we still need this?","acceptedAnswer":{"@type":"Answer","text":"A2X and Link My Books post settlement journal summaries to Xero or QuickBooks, not the underlying statutory VAT PDFs. Firms still need to retrieve Seller Fee VAT invoices from Seller Central's Tax Document Library (critical after Amazon UK's August 2024 shift to 20% UK Seller Fee VAT) and chase missing 3P order VAT invoices where Amazon only shows an Order Summary. Amazon EU/UK VAT Invoice Auditor complements A2X and Link My Books by auditing order-level VAT PDFs versus Order Summaries 100% locally in Chrome and exporting a named PDF ZIP plus 4-sheet Excel (.xls) and UTF-8 BOM CSV audit workpapers."}},{"@type":"Question","name":"Why is zero SP-API / 100% browser-local execution safer for agencies and sellers?","acceptedAnswer":{"@type":"Answer","text":"Everything runs strictly inside your browser with zero SP-API keys, zero Amazon password sharing, and zero cloud uploads of client orders or invoices — simplifying GDPR and client data-security reviews. Because the extension does not depend on SP-API, your order-level VAT audit workflow is also resilient to Amazon's SP-API Orders v0 deprecation scheduled for March 27, 2027."}},{"@type":"Question","name":"Can it audit multi-marketplace EU/UK orders (Zero-Rated / Reverse Charge) without altering our accounting journals?","acceptedAnswer":{"@type":"Answer","text":"Yes. It operates strictly as a read-only local document organizer across 10 EU and UK Amazon stores (.de, .co.uk, .fr, .it, .es, .nl, .se, .pl, .com.be, .ie), never modifying your Xero, QuickBooks, FreeAgent, or DATEV journals. Each export produces traceable VAT PDF ZIP archives and a 4-sheet Excel (.xls) + UTF-8 BOM CSV workpaper pack so your chartered accountant or Steuerberater can verify missing 3P VAT PDFs, Zero-Rated exports, or B2B Reverse Charge documentation alongside your existing accounting entries (note: it does not perform live VIES API checks or provide tax advice)."}},{"@type":"Question","name":"What is included in Free vs. $19.99 Lifetime Pro?","acceptedAnswer":{"@type":"Answer","text":"Free Tier includes 5 unique orders/month, full missing-VAT scan previews across all 10 EU/UK stores (.de, .co.uk, .fr, .it, .es, .nl, .se, .pl, .com.be, .ie), plus 4-sheet Excel (.xls), UTF-8 BOM CSV, and PDF ZIP export. Lifetime Pro is $19.99 USD one-time (no subscription) for unlimited exports on up to 3 devices, backed by a 14-day unconditional refund via Creem Merchant of Record."}},{"@type":"Question","name":"Selling on Amazon, Shopify, and TikTok Shop — how do we avoid VAT & 1099-K double-counting?","acceptedAnswer":{"@type":"Answer","text":"Never sum raw bank payouts or multi-line marketplace CSVs directly into your VAT return or P&L. Filter out Shopify Filed by channel: Yes and Managed Markets rows, deduplicate IOSS shipping VAT by order_id across multi-SKU lines, and separate TikTok Shop Reserve Details from deposits. Unlike free local CSV tie-out scripts, Amazon EU/UK VAT Invoice Auditor focuses on the missing-PDF bottleneck: batch-auditing Amazon EU/UK VAT invoice PDFs vs. Order Summaries 100% locally in Chrome before posting to Xero, QuickBooks, or DATEV."}}]}</script>
 </head>
-<body>
+<body class="home-page">
   <header class="site-header">
     <div class="container nav-inner">
       <a href="./index.html" class="brand-link">
@@ -25,50 +25,99 @@
         </span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="./index.html" class="active">Overview</a>
-        <a href="./vat-reclaim-calculator.html">VAT Reclaim Calculator</a>
-        <a href="./missing-vat-tool.html">Free VAT Request Tool</a>
-        <a href="./b2b-vat-ptax-api-mcp.html">B2B VAT &amp; FX API/MCP</a>
-        <a href="./amazon-sbv-ugc-checker.html">SBV &amp; UGC Checker</a>
-        <a href="./eu-einvoice-excel-reconciler.html">EU E-Invoice Tool</a>
-        <a href="./amazon-ust-rechnung-datev.html">DE § 14 UStG Ratgeber</a>
-        <a href="./amazon-facture-tva-manquante.html">FR Guide TVA</a>
-        <a href="./amazon-uk-hmrc-vat-invoice-xero.html">UK HMRC Guide</a>
-        <a href="./amazon-order-summary-not-vat-invoice.html">Order Summary vs VAT</a>
         <a href="#features">Features</a>
+        <a href="#compare">Compare</a>
         <a href="#pricing">Pricing</a>
-        <a href="./privacy.html">Privacy</a>
-        <a href="./terms.html">Terms</a>
-        <a href="./refund.html">Refund</a>
-        <a href="mailto:support@metamirror.club" class="support-pill">support@metamirror.club</a>
+        <a href="./vat-reclaim-calculator.html">VAT Calculator</a>
+        <a href="#faq">FAQ</a>
+        <a href="mailto:support@metamirror.club" class="support-pill" title="support@metamirror.club">Support</a>
       </nav>
     </div>
   </header>
   <main>
     <section class="hero">
       <div class="container">
-        <div class="hero-badge">Chrome Extension (Manifest V3) · 100% Client-Side Local Processing</div>
-        <h1>Audit Missing Amazon EU/UK VAT Invoices &amp;<br />Export Tax-Ready PDF ZIP + 4-Sheet Excel</h1>
-        <p class="lead">Built for European &amp; UK businesses, bookkeepers, and FBA sellers across 10 Amazon marketplaces (.de, .co.uk, .fr, .it, .es, .nl, .se, .pl, .com.be, .ie). Automatically distinguishes deductible VAT Invoice PDFs from non-deductible Order Summaries, flags missing 3rd-party seller invoices, and packages clean exports ready for QuickBooks Online, Xero, FreeAgent, DATEV, or handing straight to your accountant — 100% locally in Chrome.</p>
-        <div class="cta-row">
-          <a href="https://chromewebstore.google.com/detail/ligpmhcimochonjakjcbgohdoojckjgg" class="btn btn-emerald" rel="noopener">Install Free on Chrome Web Store →</a>
-          <a href="#pricing" class="btn btn-outline-light">See Pricing ($19.99)</a>
-        </div>
-        <details class="hero-more-tools">
-          <summary>More free tools (VAT Exposure Calculator, 6-Language Request)</summary>
-          <div class="hero-more-links">
-            <a href="./vat-reclaim-calculator.html">Free VAT Exposure Calculator</a>
-            <a href="./missing-vat-tool.html">Free 6-Language VAT Request Tool</a>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-eyebrow"><span class="hero-dot" aria-hidden="true"></span>Chrome Extension (Manifest V3) · 10 EU &amp; UK Stores</p>
+            <h1>Catch Missing Amazon EU/UK VAT Invoices &amp; Export Tax-Ready PDFs</h1>
+            <p class="lead">Automatically separate deductible VAT Invoice PDFs from non-deductible Order Summaries across 10 Amazon marketplaces (.de through .ie). Package cleanly named PDF ZIPs and 4-sheet Excel workpapers for QuickBooks, Xero, FreeAgent, or DATEV — strictly inside Chrome.</p>
+            <div class="cta-row">
+              <a href="https://chromewebstore.google.com/detail/ligpmhcimochonjakjcbgohdoojckjgg" class="btn btn-emerald" rel="noopener">Install Free on Chrome Web Store →</a>
+              <a href="#pricing" class="btn btn-outline-light">See Pricing ($19.99)</a>
+            </div>
+            <ul class="trust-strip" aria-label="Zero-upload local privacy architecture">
+              <li><span class="trust-check" aria-hidden="true">✓</span>100% Browser-Local</li>
+              <li><span class="trust-check" aria-hidden="true">✓</span>Zero Cloud Uploads</li>
+              <li><span class="trust-check" aria-hidden="true">✓</span>Zero SP-API Keys</li>
+            </ul>
+            <p class="hero-disclaimer">Independent third-party bookkeeping organizer — not affiliated with Amazon, QuickBooks, Xero, FreeAgent, DATEV, or any tax authority; does not provide tax or legal advice.</p>
           </div>
-        </details>
-        <p style="margin-top: 14px; font-size: 13px; color: #cbd5e1; max-width: 780px;">
-          <strong>Independent Tool &amp; Non-Affiliation Disclaimer:</strong> Independent third-party bookkeeping organizer — not affiliated with, endorsed by, or sponsored by Amazon.com, Inc., Amazon EU S.à r.l., Intuit QuickBooks, Xero, FreeAgent, Sage, DATEV eG, HMRC, or any tax authority. Does not provide tax, accounting, or legal advice; confirm input VAT deductibility and record-retention rules with a qualified chartered accountant or <em>Steuerberater</em>.
-        </p>
-        <div class="hero-kpis">
-          <div class="hero-kpi-card"><strong>10 EU &amp; UK Marketplaces</strong><span>Supports .de, .co.uk, .fr, .it, .es, .nl, .se, .pl, .com.be, and .ie in 6 native languages.</span></div>
-          <div class="hero-kpi-card"><strong>Missing VAT Detection</strong><span>Flags non-deductible Order Summaries &amp; missing 3P seller VAT PDFs with 1-click seller message templates.</span></div>
-          <div class="hero-kpi-card"><strong>Bulk PDF ZIP + 4-Sheet Excel</strong><span>Generates Order Summary, Line Items, Missing VAT Action List, and PDF File Index locally.</span></div>
-          <div class="hero-kpi-card"><strong>Zero Server Order Uploads</strong><span>All order parsing &amp; ZIP generation run inside your browser. Addresses &amp; card numbers are never read.</span></div>
+          <aside class="audit-sample" aria-label="Illustrative desensitized missing-VAT audit sample">
+            <div class="audit-sample-head">
+              <span class="audit-sample-title">Missing-VAT Audit Sample</span>
+              <span class="audit-sample-badge">Desensitized · Local Scan</span>
+            </div>
+            <div class="audit-sample-summary">
+              <span><strong>4</strong> sample orders</span>
+              <span class="audit-sep" aria-hidden="true">·</span>
+              <span class="audit-summary-ok"><strong>2</strong> valid VAT PDFs</span>
+              <span class="audit-sep" aria-hidden="true">·</span>
+              <span class="audit-summary-warn"><strong>2</strong> action required</span>
+            </div>
+            <ul class="audit-rows">
+              <li class="audit-row">
+                <div class="audit-order">
+                  <span class="market-code">DE</span>
+                  <span class="order-meta"><code>304-819****-4412</code><span class="order-amt">€418.00</span></span>
+                </div>
+                <div class="audit-status">
+                  <span class="status-pill is-valid">VAT Invoice PDF</span>
+                  <span class="audit-action">Bundled in ZIP</span>
+                </div>
+              </li>
+              <li class="audit-row">
+                <div class="audit-order">
+                  <span class="market-code">UK</span>
+                  <span class="order-meta"><code>205-642****-1189</code><span class="order-amt">£284.50</span></span>
+                </div>
+                <div class="audit-status">
+                  <span class="status-pill is-warn">Order Summary</span>
+                  <span class="audit-action">Non-deductible · Flagged</span>
+                </div>
+              </li>
+              <li class="audit-row">
+                <div class="audit-order">
+                  <span class="market-code">FR</span>
+                  <span class="order-meta"><code>408-317****-9025</code><span class="order-amt">€192.40</span></span>
+                </div>
+                <div class="audit-status">
+                  <span class="status-pill is-valid">VAT Invoice PDF</span>
+                  <span class="audit-action">Bundled in ZIP</span>
+                </div>
+              </li>
+              <li class="audit-row">
+                <div class="audit-order">
+                  <span class="market-code">IT</span>
+                  <span class="order-meta"><code>403-951****-6731</code><span class="order-amt">€349.90</span></span>
+                </div>
+                <div class="audit-status">
+                  <span class="status-pill is-missing">Missing 3P VAT</span>
+                  <span class="audit-action">6-lang seller request</span>
+                </div>
+              </li>
+            </ul>
+            <div class="audit-sample-foot">
+              <div class="audit-export-row">
+                <span class="audit-export-label">Local Output</span>
+                <div class="audit-export-pills">
+                  <span class="export-chip">4-Sheet Excel (.xls)</span>
+                  <span class="export-chip">Named PDF ZIP</span>
+                </div>
+              </div>
+              <p class="audit-sample-note">Includes <code>YYYY-MM-DD_DE_OrderID_VAT.pdf</code> + Missing VAT Action List</p>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -100,7 +149,7 @@
               <tr>
                 <th scope="col">Evaluation Criteria</th>
                 <th scope="col">Legacy Extensions (Common Pitfalls)</th>
-                <th scope="col" class="compare-col-ours">Amazon EU/UK VAT Auditor (v1.1.2)</th>
+                <th scope="col" class="compare-col-ours">Amazon EU/UK VAT Auditor (v1.1.4)</th>
               </tr>
             </thead>
             <tbody>
