@@ -739,7 +739,7 @@ a:hover {
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
   align-items: stretch;
 }
@@ -769,11 +769,6 @@ a:hover {
   position: relative;
 }
 
-.price-card.pilot {
-  border: 2px solid var(--amber-600);
-  position: relative;
-}
-
 .popular-ribbon {
   position: absolute;
   top: -13px;
@@ -785,10 +780,6 @@ a:hover {
   padding: 4px 12px;
   border-radius: 999px;
   white-space: nowrap;
-}
-
-.popular-ribbon.pilot-ribbon {
-  background: var(--navy-900);
 }
 
 .price-amount {
@@ -1064,25 +1055,23 @@ summary {
     font-size: 11px;
   }
   .nav-links {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    white-space: nowrap;
-    gap: 12px;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    white-space: normal;
+    gap: 6px 14px;
     width: 100%;
     max-width: 100%;
     min-width: 0;
     padding-bottom: 2px;
   }
-  .nav-links::-webkit-scrollbar {
-    display: none;
-  }
   .nav-links a {
-    flex-shrink: 0;
     font-size: 13px;
-    padding: 4px 2px;
-    min-height: 44px;
+    padding: 4px 0;
+    min-height: 32px;
+  }
+  .nav-links .support-pill {
+    padding: 4px 10px !important;
+    min-height: 30px;
   }
   .hero {
     padding: 32px 0 40px;
